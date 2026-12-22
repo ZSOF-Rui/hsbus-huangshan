@@ -1,28 +1,32 @@
-# HSBus：黄山公交实时查询
+# HSBus 黄山公交实时查询项目说明
 
-这是一个查黄山公交的聚合页面。现在接了 7 家能从公网访问的数据源：01 黄山公交、02 徽安行、04 歙县杭徽、05 休宁、07 祁门、08 城际公交、09 黄山区。03 歙县城市和 06 黟县的接口目前会跳到内网地址，公网连不上，页面上会直接写出原因。
+## 一、项目概述
 
-前端用 React 18 和 Vite，地图用高德 JS API 2.0；后端是一份同时能跑在 Node 和 Cloudflare Workers 上的 fetch handler。首页 `#/` 是线路列表，`#/live` 看在线车辆，`#/station/...` 查站点；点进某条线路，可以看上下行、站点和地图。
+HSBus 是一个面向黄山市公共交通信息的只读查询站点。当前系统接入七家可从公网访问的数据源，分别为 01 黄山公交、02 徽安行、04 歙县杭徽、05 休宁、07 祁门、08 城际公交及 09 黄山区。03 歙县城市与 06 黟县的接口当前跳转至内网地址，公网无法访问，系统在页面中明确展示不可用原因。
 
-这是个人学习项目，不是官方查询渠道。线路、站点和实时数据都来自各公交公司的公开查询接口。
+系统由三部分组成：前端基于 React 18 与 Vite 构建，地图服务使用高德 JavaScript API 2.0；后端提供统一的 HTTP 接口层，可在 Node.js 与 Cloudflare Workers 环境中运行；数据适配层位于 `packages/core`，负责各数据源的请求、解析与字段统一。
 
-## 本地跑
+前端提供以下页面：首页（`#/`）为线路总览，实时车辆页面位于 `#/live`，站点查询页面位于 `#/station/...`。线路详情页展示上行与下行方向、站点列表及地图信息。
 
-需要 Node.js 22.6 以上，以及 pnpm 11。
+本项目仅用于个人学习与研究，并非官方查询渠道。线路、站点与实时运营数据均来源于各公交公司的公开查询接口。
+
+## 二、运行环境与本地启动
+
+运行环境要求 Node.js 22.6 或更高版本，推荐使用 Node.js 24；包管理器要求 pnpm 11。
 
 ```powershell
 pnpm install
 
-# 开发时开两个终端
+# 开发模式：分别启动 API 与前端
 pnpm dev:api   # http://127.0.0.1:8787
-pnpm dev:web   # http://localhost:5173，/api 会转到 8787
+pnpm dev:web   # http://localhost:5173，/api 请求转发至 8787
 
-# 或者构建后用一个进程跑
+# 生产模式：构建后由单一进程提供服务
 pnpm build:web
 $env:PORT="8080"; pnpm start
 ```
 
-Windows 也可以直接运行 `scripts\local-start.ps1`。改完代码后至少要过一遍：
+Windows 环境亦可运行 `scripts\local-start.ps1` 完成本地启动。代码修改完成后，应执行以下检查：
 
 ```powershell
 pnpm typecheck
@@ -31,34 +35,34 @@ pnpm build:web
 node scripts\probe-live.ts
 ```
 
-## 配置
+## 三、配置说明
 
-服务端常用变量：`PORT`（默认 8080）、`HOST`（默认 0.0.0.0）、`STATIC_DIR`、`WEB_ORIGIN`、`DISABLED_COMPANIES`、`HSBUS_HTTP_PROXY`。
+服务端环境变量包括：`PORT`（默认 8080）、`HOST`（默认 0.0.0.0）、`STATIC_DIR`、`WEB_ORIGIN`、`DISABLED_COMPANIES` 及 `HSBUS_HTTP_PROXY`。
 
-前端构建时读 `VITE_API_BASE`、`VITE_AMAP_KEY` 和 `VITE_AMAP_SECURITY_CODE`。没有高德 key 时地图不显示，列表和查询还能用。数据脚本另外用 `AMAP_WEB_KEY`，只放在本地环境变量里。
+前端构建时读取 `VITE_API_BASE`、`VITE_AMAP_KEY` 与 `VITE_AMAP_SECURITY_CODE`。未配置高德 Key 时，地图区域不加载，列表与查询功能仍可正常使用。数据脚本使用 `AMAP_WEB_KEY`，该变量仅通过本地环境变量配置。
 
-01 黄山公交的登录信息不在仓库里。自己部署并直连 01 时，需要设置 `HSBUS_01_LOGIN_USER` 和 `HSBUS_01_LOGIN_PASSWORD`，否则这条源会登录失败。测试样本里的登录 token、车牌号和设备号换成了占位值。
+01 黄山公交的登录凭据不存放于仓库中。自行部署并直连 01 数据源时，需设置 `HSBUS_01_LOGIN_USER` 与 `HSBUS_01_LOGIN_PASSWORD`，否则该数据源登录将失败。测试样本中的登录令牌、车牌号及设备编号均已替换为占位值。
 
-## 目录
+## 四、目录结构与接口
 
-`packages/core` 是适配器、统一数据模型、缓存和离线坐标表；`apps/worker` 是网关、路由和 Node 服务器；`apps/web` 是页面；`desktop` 是 Electron 桌面版和打包脚本；`scripts` 里有探针和坐标/折线生成脚本。
+`packages/core` 包含数据源适配器、统一数据模型、缓存及离线坐标数据；`apps/worker` 包含网关、路由与 Node.js 服务器；`apps/web` 为前端页面；`desktop` 为 Electron 桌面版及打包脚本；`scripts` 包含数据探针与坐标、折线生成脚本。
 
-网关有 8 个 GET 接口：`/api/health`、`/api/companies`、`/api/lines`、`/api/line`、`/api/realtime`、`/api/live`、`/api/station`、`/api/search`。参数和返回结构见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)，各家源站的地址和注意事项见 [docs/DATA-SOURCES.md](docs/DATA-SOURCES.md)。
+网关提供八个 GET 接口：`/api/health`、`/api/companies`、`/api/lines`、`/api/line`、`/api/realtime`、`/api/live`、`/api/station` 及 `/api/search`。接口参数与返回结构见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)，数据源地址及注意事项见 [docs/DATA-SOURCES.md](docs/DATA-SOURCES.md)。
 
-## 部署
+## 五、部署说明
 
-仓库里的 `.github/workflows/ci.yml` 在 push 和 PR 时跑类型检查、182 项测试和前端构建；`deploy-pages.yml` 在推送到 `main` 后重新验证、构建并发布到 GitHub Pages。
+仓库包含两个 GitHub Actions 工作流：`ci.yml` 在推送及拉取请求时执行类型检查、测试与前端构建；`deploy-pages.yml` 在 `main` 分支推送后执行验证、构建并部署至 GitHub Pages。
 
-GitHub Pages 只能放静态页面，数据请求要靠仓库变量 `HSBUS_API_BASE` 指向一个公网网关；这个变量没设置时 Pages 构建会直接失败。地图 key 也是通过仓库 Variables 注入。详细步骤写在 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)。
+GitHub Pages 仅承载静态前端资源，数据请求通过仓库变量 `HSBUS_API_BASE` 指定的公网网关完成。未设置该变量时，Pages 构建将终止。地图配置由仓库变量 `VITE_AMAP_KEY` 与 `VITE_AMAP_SECURITY_CODE` 提供。完整步骤见 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)。
 
-如果要把 7 家都接上，用 Node 服务器或 Docker 跑完整服务。Cloudflare Workers 的 fetch 只支持 80/443，04（8048）、07（280）、08（50006）在 Workers 上连不上，部署时要设 `DISABLED_COMPANIES=04,07,08`，只保留 01、02、05。
+若需接入全部七家数据源，应采用 Node.js 服务器或 Docker 部署完整服务。Cloudflare Workers 的 fetch 仅支持 80 与 443 端口，无法直接访问 04（8048）、07（280）及 08（50006）。在 Workers 环境部署时，应设置 `DISABLED_COMPANIES=04,07,08`，仅保留 01、02 与 05。
 
-桌面版需要 Windows、Electron 依赖和 .NET Framework 4.x 的 `csc.exe`，在 `desktop` 目录执行 `node pack-single.mjs`。首次打开会让用户填自己的高德 JS API Key 和安全密钥，打包产物里没有内置 key。
+桌面版适用于 Windows 环境，需具备 Electron 依赖及 .NET Framework 4.x 的 `csc.exe`。在 `desktop` 目录执行 `node pack-single.mjs` 生成安装包。首次启动时，程序要求用户填写本人申请的高德 JavaScript API Key 与安全密钥；打包产物不包含任何预置密钥。
 
-## 已知问题
+## 六、已知限制
 
-04 有 15 条线路的源站站点页返回 0 站，起终点只能显示「未知」。05 休宁没有车辆 GPS，页面上的车是按站点信息拼出来的；09 黄山区只有站点级的到站状态，不合成车辆位置。线路折线是按高德驾车路线生成的近似走向，不是公交车的真实轨迹。
+04 数据源有 15 条线路的站点页返回 0 站，起终点仅显示为「未知」。05 休宁不提供车辆 GPS 数据，页面展示的车辆信息由站点数据生成。09 黄山区仅提供站点级到站状态，系统不生成车辆位置。线路折线依据高德驾车路线生成，属于近似走向，不代表公交车实际行驶轨迹。03 与 06 两家数据源当前不可用。未配置高德地图 Key 时，地图区域不显示。
 
-## 许可
+## 七、许可证
 
-代码使用 MIT 许可证，见 [LICENSE](LICENSE)。公交线路、站点和实时数据归各公交公司所有，不在本许可证覆盖范围内。`desktop/tools/7za.exe` 是 7-Zip 的命令行组件，许可见 `desktop/tools/README.md`。
+本项目代码采用 MIT 许可证，具体条款见 [LICENSE](LICENSE)。公交线路、站点及实时数据版权归各公交公司所有，不属于本许可证授权范围。`desktop/tools/7za.exe` 为 7-Zip 命令行组件，遵循 LGPL 许可证，详见 `desktop/tools/README.md`。
