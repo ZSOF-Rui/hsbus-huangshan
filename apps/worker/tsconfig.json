@@ -1,0 +1,11 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "types": ["node"],
+    // dev-server.ts 复用仓库根的 scripts/http-proxy.ts（本地走系统代理访问 07 祁门），
+    // 该文件不在 apps/worker 下，故 rootDir 上移到仓库根；本项目 noEmit 只做类型检查，不影响产物路径。
+    "rootDir": "../.."
+  },
+  "include": ["src", "test", "scripts"]
+}

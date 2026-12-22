@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta http-equiv="Cache-Control" content="no-transform" />
+    <meta http-equiv="Cache-Control" content="no-siteapp" />
+    <meta content="yes" name="apple-mobile-web-app-capable">
+    <meta name="viewport" content="width=device-width,height=device-height,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+    <meta charset="UTF-8">
+    <title></title>
+    <script type="text/javascript" src="/js/jquery-2.0.3.min.js"></script>
+    <script type="text/javascript" src="/js/jquery.cookie.js"></script>
+    <link href="/css/touchscreen/default.css" media="all" rel="stylesheet" type="text/css" />
+    <link href="/css/font-awesome.min.css" media="all" rel="stylesheet" type="text/css" />
+    <link href="/css/touchscreen/reset.css" media="all" rel="stylesheet" type="text/css" />
+    <link href="/css/touchscreen/styles.css" media="all" rel="stylesheet" type="text/css" />
+    <link href="/css/bootstrap.min.css" media="all" rel="stylesheet" type="text/css" />
+    <link href="/js/jqueryui/jquery-ui.css" media="all" rel="stylesheet" type="text/css" />
+    <script type="text/javascript" src="/js/jqueryui/jquery-ui.js"></script>
+    <link rel="stylesheet" href="/js/loading/css/loading.css" />
+    <script type="text/javascript" src="/js/loading/js/loading.js"></script>
+    <script src="/js/urlhelper.js"></script>
+    
+    <link href="/css/beyond.min.css" media="all" rel="stylesheet" type="text/css" />
+    <link href="/css/touchscreen/menustyle.css" media="all" rel="stylesheet" type="text/css" />
+    <link href="/css/touchscreen/linestyle.css" media="all" rel="stylesheet" type="text/css" />
+    <link href="/css/touchscreen/so.css" media="all" rel="stylesheet" type="text/css" />
+    <script type="text/javascript" src="/js/layer/layer.js"></script>
+    <script type="text/javascript" src="/js/touchscreen/touchscreen.js"></script>
+
+</head>
+<body>
+    
+<div class="rightdiv">
+    <div class="search">
+        <div class="col-sm-5">
+            <input id="stationName" type="text" class="form-control" name="lineName" value="" placeholder="请输入站点首字母" autocomplete="off">
+        </div>
+        <a href="javascript:void(0);" class="btn btn-primary" onclick="SearchData(this)" style="color: #fff;margin-left: 23px;">
+            <i class="fa fa-search"></i>查询
+        </a>
+    </div>
+    <div class="lineDiv">
+        <div id="lineList">
+        </div>
+    </div>
+    <ul class="ui-autocomplete ui-front ui-menu ui-widget ui-widget-content" id="stationNameAutocomplete" tabindex="0"></ul>
+</div>
+
+
+    
+    <script>
+        $(function() {
+            lineListWidth = $("#lineList").width();
+        })
+
+        //查询
+        function SearchData() {
+            var stationName = $("#stationName").val();
+            GetLineInfoByLine(stationName);
+            $("input[type='text']").click();
+        }
+
+        //下拉框替换input值
+        function selectClick(_this, _input) {
+            $(_this).parent().hide();
+            $("#" + _input).val($(_this).text()).focus();
+        }
+
+        ////输入摘要内容时
+        $("#stationName").bind('input propertychange', function() {
+            var stationName = $('#stationName').val();
+            if (stationName.length > 1) {
+                GetStationName(stationName, $(this));
+            }
+        });
+
+        //下拉线路名称
+        function GetStationName(stationName, _this) {
+            $.ajax({
+                url: "../TouchScreen/GetStationName",
+                data: { "stationName": stationName, domainId: domainId },
+                type: "POST",
+                dataType: "json",
+                success: function(data) {
+                    if (data) {
+                        var divAuto = "";
+                        for (var i = 0; i < data.length; i++) {
+                            divAuto += '   <li class="ui-menu-item" style="font-size: 16px;" onclick="selectClick(this,\'' + _this.context.id + '\')">' + data[i] + '</li>'
+                        }
+                        var top = 0;
+                        if (systemType == 1) {
+                            top = _this.offset().top;
+                        } else {
+                            top = _this.offset().top + 32;
+                        }
+
+                        $("#stationNameAutocomplete").html(divAuto).css("top", top + _this.parent().height()).css("left", _this.offset().left).css("width", _this.parent().width()).show();
+                    }
+                }
+            });
+        };
+
+        var systemType = getQueryVariable("systemType");
+        var domainId = getQueryVariable("domainId");
+        var factoryType = getQueryVariable("factoryType");
+        var factoryTypeSort = getQueryVariable("factoryTypeSort");
+
+        var lineListWidth;
+        //获取线路
+        function GetLineInfoByLine(stationName) {
+            $.ajax({
+                "type": "post",
+                "cache": false,
+                "data": { stationName: stationName, domainId: domainId , factoryType: factoryType, factoryTypeSort: factoryTypeSort },
+                "url": "../TouchScreen/GetLineInfosByStation",
+                async: false,
+                "success": function(lineList) {
+                    if (lineList.length == 0) {
+                        layer.msg("未查询到站点信息", { icon: 3, time: 3000 });
+                    }
+                    if (systemType == 2 && $(window).width() < 800) {
+                        $("#lineList").html(getLineDivPhone(lineList, stationName));
+                    } else {
+                        $("#lineList").html(getLineDivWeb(lineList, stationName));
+                    }
+                }
+            });
+
+            $(".lineDetail").on("click", function() {
+                $(this).next().toggle();
+            });
+
+        }
+
+
+        //获取线路列表-web端
+        function getLineDivWeb(lineList, stationName) {
+            var lineDiv = "";
+            for (var i = 0; i < lineList.length; i++) {
+                lineDiv += ' <div class="bus-excerpt mb15 lineDetail">'
+                    + '         <div class="excerpt fl">'
+                    + '             <div class="name">'
+                    + lineList[i].AliasName
+                    + '             </div>'
+                    + '              <div class="trip">' + lineList[i].lineStationInfos[0].StationName + '—' + lineList[i].lineStationInfos[lineList[i].lineStationInfos.length - 1].StationName + '</div>'
+                    + '            </div>'
+                    + '             <div class="other fr">'
+                    + '                   <div class="total ">'
+                    + '                       查看详情'
+                    + '                   </div>'
+                    + '             </div>'
+                    + '        </div>'
+                    + '    <div class="bus-lzlist mb15" style="display:none;">'
+                    + '          <ol>';
+                for (var j = 0; j < lineList[i].lineStationInfos.length; j++) {
+                    var width = lineListWidth / (lineList[i].lineStationInfos.length + 1);
+                    if (j == lineList[i].lineStationInfos.length - 1) {
+                        width = 23;
+                    }
+                    if (lineList[i].lineStationInfos[j].StationName.indexOf(stationName) != -1) {
+                        lineDiv += '<li class="active" style="width:' + width + 'px;"><a style="max-height: 170px;width:22px;margin:6px 0;">' + lineList[i].lineStationInfos[j].StationName + '</a></li>'
+                    } else {
+                        lineDiv += '<li style="width:' + width + 'px;"><a style="max-height: 170px;width:22px;margin:6px 0;">' + lineList[i].lineStationInfos[j].StationName + '</a></li>'
+                    }
+                }
+                lineDiv += '         </ol>'
+                    + '    </div>';
+            }
+            return lineDiv;
+        }
+
+        //获取线路列表-手机端
+        function getLineDivPhone(lineList, stationName) {
+            var lineDiv = "";
+            for (var i = 0; i < lineList.length; i++) {
+                lineDiv += ' <div class="bus-excerpt mb15 lineDetail">'
+                    + '         <div class="excerpt fl">'
+                    + '             <div class="name">'
+                    + lineList[i].AliasName
+                    + '             </div>'
+                    + '              <div class="trip">' + lineList[i].lineStationInfos[0].StationName + '—' + lineList[i].lineStationInfos[lineList[i].lineStationInfos.length - 1].StationName + '</div>'
+                    + '            </div>'
+                    + '             <div class="other fr">'
+                    + '                   <div class="total ">'
+                    + '                       查看详情'
+                    + '                   </div>'
+                    + '             </div>'
+                    + '        </div>'
+                    + '    <div class="plan-list2" style="display:none;">'
+                    + '          <ol>';
+                for (var j = 0; j < lineList[i].lineStationInfos.length; j++) {
+                    var iconClass = "iconfont iconbus1";
+                    if (j == 0) {
+                        iconClass = "iconfont iconstart";
+                    }
+                    if (j == lineList[i].lineStationInfos.length - 1) {
+                        iconClass = "iconfont iconend";
+                    }
+                    if (lineList[i].lineStationInfos[j].StationName == stationName) {
+                        lineDiv += '<li class="site"><i class="' + iconClass + '"></i><a style="max-height: 170px;width:22px;margin:6px 0;color: #fd0aa7;">' + lineList[i].lineStationInfos[j].StationName + '</a></li>'
+                    } else {
+                        lineDiv += '<li class="site"><i class="' + iconClass + '"></i><a style="max-height: 170px;width:22px;margin:6px 0;">' + lineList[i].lineStationInfos[j].StationName + '</a></li>'
+                    }
+                }
+                lineDiv += '         </ol>'
+                    + '    </div>';
+            }
+            return lineDiv;
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,180 @@
+<html>
+<head>
+    <title>—站点查询结果</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!--<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">--%>
+    <!-- 新 Bootstrap 核心 CSS 文件 -->
+    <link href="/Styles/bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="/Styles/font-awesome.min.css" rel="stylesheet" type="text/css" />
+    <link href="/Styles/typicons.min.css" rel="stylesheet" type="text/css" />
+    <link href="/Styles/weather-icons.min.css" rel="stylesheet" type="text/css" />
+    <link href="/Styles/beyond.min.css" rel="stylesheet" />
+    <link href="/Styles/mainpage.css" rel="stylesheet" />
+    <!-- jQuery文件。务必在bootstrap.min.js 之前引入 -->
+    <script src="/Scripts/jquery-2.0.3.min.js" type="text/javascript"></script>
+    <!-- 最新的 Bootstrap 核心 JavaScript 文件 -->
+    <script src="/Scripts/bootstrap.min.js" type="text/javascript"></script>
+    <script src="/Scripts/bootstrap-select.min.js" type="text/javascript"></script>
+    <script src="/Scripts/bootbox.min.js" type="text/javascript"></script>
+    
+</head>
+<body>
+    <div class="header">
+        <div class="head-nav">
+            <div class="container">
+                <span class="menu">菜单</span>
+                <ul class="cl-effect-7">
+                    <li>
+                        <a href="/" tag="Home">主页</a>
+                    </li>
+                    
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="page-container">
+        <div class="page-body">
+            
+
+
+
+
+
+<div class="databox databox-vertical databox-xxxlg radius-bordered databox-shadowed">
+    <div class="databox-top bg-blue text-align-left padding-left-10">
+        <span class="databox-header">
+            <i class="glyphicon glyphicon-map-marker"></i> 站点信息
+        </span>
+        <!--刷新功能-->
+        <div class="databox-stat   radius-bordered">
+            <a class="btn btn-blue btn-xs" href="#" id="refresh">
+                刷新 <i class="stat-icon fa fa-refresh"></i>
+            </a>
+        </div>
+    </div>
+    <div class="databox-bottom no-padding ">
+        <!--线路基本信息-->
+        <div class="databox-row row-2  padding-5 text-align-left" style="background-color:#20B2AA">
+            <span class="databox-text padding-bottom-5" style="font-size: 15px; font-weight: 500">
+                经过【齐云山】站点的线路有：
+            </span>
+        </div>
+
+
+        <!--加载线路站点信息-->
+            <div class="databox-row row-1 padding-5 padding-left-30 text-align-left bordered-bottom bordered-sky bg-white">
+                <div class="databox-cell cell-1 text-align-right">
+                    <span class="badge badge-info badge-square">1</span>
+                </div>
+                <div class="databox-cell cell-6">
+                    <span class="databox-title no-margin" style="font-size: 12px">
+                        <a href="/Line/LineResult?LineName=1&amp;IsUp=True">
+                            1(齐云山-黄山北站)
+
+                        </a>
+
+                    </span>
+                </div>
+                <div class="databox-cell cell-5">
+                        <span class="databox-text sky" style="font-weight: bold"></span>
+                </div>
+                
+            </div>
+            <div class="databox-row row-1 padding-5 padding-left-30 text-align-left bordered-bottom bordered-sky bg-white">
+                <div class="databox-cell cell-1 text-align-right">
+                    <span class="badge badge-info badge-square">2</span>
+                </div>
+                <div class="databox-cell cell-6">
+                    <span class="databox-title no-margin" style="font-size: 12px">
+                        <a href="/Line/LineResult?LineName=1&amp;IsUp=False">
+                            1(黄山北站-齐云山)
+
+                        </a>
+
+                    </span>
+                </div>
+                <div class="databox-cell cell-5">
+                        <span class="databox-text sky" style="font-weight: bold"></span>
+                </div>
+                
+            </div>
+            <div class="databox-row row-1 padding-5 padding-left-30 text-align-left bordered-bottom bordered-sky bg-white">
+                <div class="databox-cell cell-1 text-align-right">
+                    <span class="badge badge-info badge-square">3</span>
+                </div>
+                <div class="databox-cell cell-6">
+                    <span class="databox-title no-margin" style="font-size: 12px">
+                        <a href="/Line/LineResult?LineName=%E9%BB%84%E5%B1%B1%E6%97%85%E6%B8%B8%E4%B8%93%E7%BA%BF&amp;IsUp=True">
+                            黄山旅游专线(齐云山-东岭换乘中心)
+
+                        </a>
+
+                    </span>
+                </div>
+                <div class="databox-cell cell-5">
+                        <span class="databox-text sky" style="font-weight: bold"></span>
+                </div>
+                
+            </div>
+            <div class="databox-row row-1 padding-5 padding-left-30 text-align-left bordered-bottom bordered-sky bg-white">
+                <div class="databox-cell cell-1 text-align-right">
+                    <span class="badge badge-info badge-square">4</span>
+                </div>
+                <div class="databox-cell cell-6">
+                    <span class="databox-title no-margin" style="font-size: 12px">
+                        <a href="/Line/LineResult?LineName=%E9%BB%84%E5%B1%B1%E6%97%85%E6%B8%B8%E4%B8%93%E7%BA%BF&amp;IsUp=False">
+                            黄山旅游专线(东岭换乘中心-齐云山)
+
+                        </a>
+
+                    </span>
+                </div>
+                <div class="databox-cell cell-5">
+                        <span class="databox-text sky" style="font-weight: bold"></span>
+                </div>
+                
+            </div>
+        <div style="height: 50px"></div>
+    </div>
+</div>
+
+        </div>
+    </div>
+    <div class="footer">
+    <div class="container">
+        <p>
+            Copyright &copy; 2026
+            
+            <a href="http://www.fhh.com.cn/" target="_blank" title="安徽交欣科技股份有限公司">安徽交欣科技股份有限公司</a>
+        </p>
+    </div>
+</div>
+<!--激活菜单样式-->
+
+<script>
+    $(function () {
+        $(".container").find("ul>li>a").each(function () {
+            var tag = $(this).attr("tag");
+            var controllerTag = "StationPoint";
+            if ((tag !== undefined && controllerTag !== undefined)
+                && (tag.toLowerCase() === controllerTag.toLowerCase())) {
+                $(this).parent("li").addClass("active");
+            } else {
+                $(this).parent("li").removeClass("active");
+            }
+        });
+    });
+
+</script>
+
+    <script>
+        $(function () {
+            //页面刷新
+            $("#refresh").click(function () {
+                window.location.reload();
+            });
+        });
+    </script>
+    
+</body>
+</html>

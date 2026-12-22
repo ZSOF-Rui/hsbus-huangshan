@@ -1,0 +1,21 @@
+{
+  "name": "@hsbus/worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "统一 API 网关（Cloudflare Workers）",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --pretty false",
+    "dev": "node scripts/dev-server.ts",
+    "deploy": "wrangler deploy",
+    "dry-run": "wrangler deploy --dry-run --outdir dist"
+  },
+  "dependencies": {
+    "@hsbus/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "typescript": "5.9.3",
+    "wrangler": "^4.151.3"
+  }
+}

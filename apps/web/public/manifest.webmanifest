@@ -1,0 +1,18 @@
+{
+  "name": "黄山公交聚合查询",
+  "short_name": "黄山公交",
+  "description": "黄山市公交实时查询聚合站：一个页面查全市线路与实时车辆",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#1f6feb",
+  "icons": [
+    {
+      "src": "./logo.png",
+      "sizes": "256x256",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

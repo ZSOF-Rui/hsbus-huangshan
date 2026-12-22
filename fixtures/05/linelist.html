@@ -1,0 +1,816 @@
+<html>
+<head>
+    <title>—线路信息</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!--<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">--%>
+    <!-- 新 Bootstrap 核心 CSS 文件 -->
+    <link href="/Styles/bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="/Styles/font-awesome.min.css" rel="stylesheet" type="text/css" />
+    <link href="/Styles/typicons.min.css" rel="stylesheet" type="text/css" />
+    <link href="/Styles/weather-icons.min.css" rel="stylesheet" type="text/css" />
+    <link href="/Styles/beyond.min.css" rel="stylesheet" />
+    <link href="/Styles/mainpage.css" rel="stylesheet" />
+    <!-- jQuery文件。务必在bootstrap.min.js 之前引入 -->
+    <script src="/Scripts/jquery-2.0.3.min.js" type="text/javascript"></script>
+    <!-- 最新的 Bootstrap 核心 JavaScript 文件 -->
+    <script src="/Scripts/bootstrap.min.js" type="text/javascript"></script>
+    <script src="/Scripts/bootstrap-select.min.js" type="text/javascript"></script>
+    <script src="/Scripts/bootbox.min.js" type="text/javascript"></script>
+    
+    <link href="/Styles/beyond.min.css" rel="stylesheet" />
+
+</head>
+<body>
+    <div class="header">
+        <div class="head-nav">
+            <div class="container">
+                <span class="menu">菜单</span>
+                <ul class="cl-effect-7">
+                    <li>
+                        <a href="/" tag="Home">主页</a>
+                    </li>
+                    
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="page-container">
+        <div class="page-body">
+            
+
+
+
+<div class="container bootstrap snippet">
+    <div class="row">
+        <h2 class="text-primary title" style="padding-left:15px">
+            <span class="fa fa-align-justify"></span>线路列表
+        </h2>
+
+        <div class="col-lg-12" style="padding-left:15px">
+            <input type="search" class="form-control" id="input-search" placeholder="请输入线路名称...">
+        </div>
+        <hr />
+        <div class="container">
+                <div class="item col-xs-12 col-sm-6 col-md-4 col-lg-4">
+                    <a href="/Line/LineResult?LineName=1&amp;IsUp=True">
+                        <div class="databox radius-bordered databox-shadowed databox-graded" style="height: 72px">
+                            <!--线路名称-->
+                            <div class="databox-left bg-azure" style="height: 72px">
+                                <div class="databox-piechart">
+                                    <div style="width: 50px; height: 50px; line-height: 15px;">
+                                        <span class="white" style="font-weight: 600; font-size: 15px">
+                                                <span> 1路</span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!--线路信息-->>
+                            <div class="databox-right">
+                                <span class="databox-text azure">
+                                    <i class="glyphicon glyphicon-time"></i>
+                                    07:15—17:35(齐云山)
+                                </span>
+                                <span class="databox-text azure" style="margin-left: 20px">
+                                    07:10—17:20(黄山北站)
+                                </span>
+                                <span class="databox-text azure">
+                                    <i class="typcn typcn-directions"></i>
+                                    上下行线路
+                                </span>
+
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="item col-xs-12 col-sm-6 col-md-4 col-lg-4">
+                    <a href="/Line/LineResult?LineName=2&amp;IsUp=True">
+                        <div class="databox radius-bordered databox-shadowed databox-graded" style="height: 72px">
+                            <!--线路名称-->
+                            <div class="databox-left bg-azure" style="height: 72px">
+                                <div class="databox-piechart">
+                                    <div style="width: 50px; height: 50px; line-height: 15px;">
+                                        <span class="white" style="font-weight: 600; font-size: 15px">
+                                                <span> 2路</span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!--线路信息-->>
+                            <div class="databox-right">
+                                <span class="databox-text azure">
+                                    <i class="glyphicon glyphicon-time"></i>
+                                    06:50—17:40(郎斯（海阳庄园）)
+                                </span>
+                                <span class="databox-text azure" style="margin-left: 20px">
+                                    06:40—17:45(新教育学校)
+                                </span>
+                                <span class="databox-text azure">
+                                    <i class="typcn typcn-directions"></i>
+                                    上下行线路
+                                </span>
+
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="item col-xs-12 col-sm-6 col-md-4 col-lg-4">
+                    <a href="/Line/LineResult?LineName=3&amp;IsUp=True">
+                        <div class="databox radius-bordered databox-shadowed databox-graded" style="height: 72px">
+                            <!--线路名称-->
+                            <div class="databox-left bg-azure" style="height: 72px">
+                                <div class="databox-piechart">
+                                    <div style="width: 50px; height: 50px; line-height: 15px;">
+                                        <span class="white" style="font-weight: 600; font-size: 15px">
+                                                <span> 3路</span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!--线路信息-->>
+                            <div class="databox-right">
+                                <span class="databox-text azure">
+                                    <i class="glyphicon glyphicon-time"></i>
+                                    07:00—17:40(新啤酒厂)
+                                </span>
+                                <span class="databox-text azure" style="margin-left: 20px">
+                                    06:40—17:25(秀阳（三槐堂路口）)
+                                </span>
+                                <span class="databox-text azure">
+                                    <i class="typcn typcn-directions"></i>
+                                    上下行线路
+                                </span>
+
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="item col-xs-12 col-sm-6 col-md-4 col-lg-4">
+                    <a href="/Line/LineResult?LineName=106&amp;IsUp=True">
+                        <div class="databox radius-bordered databox-shadowed databox-graded" style="height: 72px">
+                            <!--线路名称-->
+                            <div class="databox-left bg-azure" style="height: 72px">
+                                <div class="databox-piechart">
+                                    <div style="width: 50px; height: 50px; line-height: 15px;">
+                                        <span class="white" style="font-weight: 600; font-size: 15px">
+                                                <span> 106路</span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!--线路信息-->>
+                            <div class="databox-right">
+                                <span class="databox-text azure">
+                                    <i class="glyphicon glyphicon-time"></i>
+                                    18:30—21:20(客运西站)
+                                </span>
+                                <span class="databox-text azure" style="margin-left: 20px">
+                                    17:40—23:20(黄山北站)
+                                </span>
+                                <span class="databox-text azure">
+                                    <i class="typcn typcn-directions"></i>
+                                    上下行线路
+                                </span>
+
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="item col-xs-12 col-sm-6 col-md-4 col-lg-4">
+                    <a href="/Line/LineResult?LineName=201&amp;IsUp=True">
+                        <div class="databox radius-bordered databox-shadowed databox-graded" style="height: 72px">
+                            <!--线路名称-->
+                            <div class="databox-left bg-azure" style="height: 72px">
+                                <div class="databox-piechart">
+                                    <div style="width: 50px; height: 50px; line-height: 15px;">
+                                        <span class="white" style="font-weight: 600; font-size: 15px">
+                                                <span> 201路</span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!--线路信息-->>
+                            <div class="databox-right">
+                                <span class="databox-text azure">
+                                    <i class="glyphicon glyphicon-time"></i>
+                                    06:20—17:00(客运西站.)
+                                </span>
+                                <span class="databox-text azure" style="margin-left: 20px">
+                                    07:10—17:50(溪口集散中心)
+                                </span>
+                                <span class="databox-text azure">
+                                    <i class="typcn typcn-directions"></i>
+                                    上下行线路
+                                </span>
+
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="item col-xs-12 col-sm-6 col-md-4 col-lg-4">
+                    <a href="/Line/LineResult?LineName=202&amp;IsUp=True">
+                        <div class="databox radius-bordered databox-shadowed databox-graded" style="height: 72px">
+                            <!--线路名称-->
+                            <div class="databox-left bg-azure" style="height: 72px">
+                                <div class="databox-piechart">
+                                    <div style="width: 50px; height: 50px; line-height: 15px;">
+                                        <span class="white" style="font-weight: 600; font-size: 15px">
+                                                <span> 202路</span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!--线路信息-->>
+                            <div class="databox-right">
+                                <span class="databox-text azure">
+                                    <i class="glyphicon glyphicon-time"></i>
+                                    06:25—14:30(客运西站.)
+                                </span>
+                                <span class="databox-text azure" style="margin-left: 20px">
+                                    08:00—16:40(樟前)
+                                </span>
+                                <span class="databox-text azure">
+                                    <i class="typcn typcn-directions"></i>
+                                    上下行线路
+                                </span>
+
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="item col-xs-12 col-sm-6 col-md-4 col-lg-4">
+                    <a href="/Line/LineResult?LineName=203&amp;IsUp=True">
+                        <div class="databox radius-bordered databox-shadowed databox-graded" style="height: 72px">
+                            <!--线路名称-->
+                            <div class="databox-left bg-azure" style="height: 72px">
+                                <div class="databox-piechart">
+                                    <div style="width: 50px; height: 50px; line-height: 15px;">
+                                        <span class="white" style="font-weight: 600; font-size: 15px">
+                                                <span> 203路</span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!--线路信息-->>
+                            <div class="databox-right">
+                                <span class="databox-text azure">
+                                    <i class="glyphicon glyphicon-time"></i>
+                                    06:10—14:00(客运西站.)
+                                </span>
+                                <span class="databox-text azure" style="margin-left: 20px">
+                                    08:55—16:40(汪村镇)
+                                </span>
+                                <span class="databox-text azure">
+                                    <i class="typcn typcn-directions"></i>
+                                    上下行线路
+                                </span>
+
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="item col-xs-12 col-sm-6 col-md-4 col-lg-4">
+                    <a href="/Line/LineResult?LineName=205&amp;IsUp=True">
+                        <div class="databox radius-bordered databox-shadowed databox-graded" style="height: 72px">
+                            <!--线路名称-->
+                            <div class="databox-left bg-azure" style="height: 72px">
+                                <div class="databox-piechart">
+                                    <div style="width: 50px; height: 50px; line-height: 15px;">
+                                        <span class="white" style="font-weight: 600; font-size: 15px">
+                                                <span> 205路</span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!--线路信息-->>
+                            <div class="databox-right">
+                                <span class="databox-text azure">
+                                    <i class="glyphicon glyphicon-time"></i>
+                                    06:15—16:20(客运西站.)
+                                </span>
+                                <span class="databox-text azure" style="margin-left: 20px">
+                                    07:00—17:20(排岭)
+                                </span>
+                                <span class="databox-text azure">
+                                    <i class="typcn typcn-directions"></i>
+                                    上下行线路
+                                </span>
+
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="item col-xs-12 col-sm-6 col-md-4 col-lg-4">
+                    <a href="/Line/LineResult?LineName=206&amp;IsUp=True">
+                        <div class="databox radius-bordered databox-shadowed databox-graded" style="height: 72px">
+                            <!--线路名称-->
+                            <div class="databox-left bg-azure" style="height: 72px">
+                                <div class="databox-piechart">
+                                    <div style="width: 50px; height: 50px; line-height: 15px;">
+                                        <span class="white" style="font-weight: 600; font-size: 15px">
+                                                <span> 206路</span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!--线路信息-->>
+                            <div class="databox-right">
+                                <span class="databox-text azure">
+                                    <i class="glyphicon glyphicon-time"></i>
+                                    06:35—16:50(客运西站.)
+                                </span>
+                                <span class="databox-text azure" style="margin-left: 20px">
+                                    07:20—17:40(陈霞街西)
+                                </span>
+                                <span class="databox-text azure">
+                                    <i class="typcn typcn-directions"></i>
+                                    上下行线路
+                                </span>
+
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="item col-xs-12 col-sm-6 col-md-4 col-lg-4">
+                    <a href="/Line/LineResult?LineName=208&amp;IsUp=True">
+                        <div class="databox radius-bordered databox-shadowed databox-graded" style="height: 72px">
+                            <!--线路名称-->
+                            <div class="databox-left bg-azure" style="height: 72px">
+                                <div class="databox-piechart">
+                                    <div style="width: 50px; height: 50px; line-height: 15px;">
+                                        <span class="white" style="font-weight: 600; font-size: 15px">
+                                                <span> 208路</span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!--线路信息-->>
+                            <div class="databox-right">
+                                <span class="databox-text azure">
+                                    <i class="glyphicon glyphicon-time"></i>
+                                    06:25—17:00(千汇广场)
+                                </span>
+                                <span class="databox-text azure" style="margin-left: 20px">
+                                    07:20—17:50(蓝田)
+                                </span>
+                                <span class="databox-text azure">
+                                    <i class="typcn typcn-directions"></i>
+                                    上下行线路
+                                </span>
+
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="item col-xs-12 col-sm-6 col-md-4 col-lg-4">
+                    <a href="/Line/LineResult?LineName=301&amp;IsUp=True">
+                        <div class="databox radius-bordered databox-shadowed databox-graded" style="height: 72px">
+                            <!--线路名称-->
+                            <div class="databox-left bg-azure" style="height: 72px">
+                                <div class="databox-piechart">
+                                    <div style="width: 50px; height: 50px; line-height: 15px;">
+                                        <span class="white" style="font-weight: 600; font-size: 15px">
+                                                <span> 301路</span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!--线路信息-->>
+                            <div class="databox-right">
+                                <span class="databox-text azure">
+                                    <i class="glyphicon glyphicon-time"></i>
+                                    06:20—14:10(客运西站.)
+                                </span>
+                                <span class="databox-text azure" style="margin-left: 20px">
+                                    09:30—16:30(右龙)
+                                </span>
+                                <span class="databox-text azure">
+                                    <i class="typcn typcn-directions"></i>
+                                    上下行线路
+                                </span>
+
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="item col-xs-12 col-sm-6 col-md-4 col-lg-4">
+                    <a href="/Line/LineResult?LineName=302&amp;IsUp=True">
+                        <div class="databox radius-bordered databox-shadowed databox-graded" style="height: 72px">
+                            <!--线路名称-->
+                            <div class="databox-left bg-azure" style="height: 72px">
+                                <div class="databox-piechart">
+                                    <div style="width: 50px; height: 50px; line-height: 15px;">
+                                        <span class="white" style="font-weight: 600; font-size: 15px">
+                                                <span> 302路</span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!--线路信息-->>
+                            <div class="databox-right">
+                                <span class="databox-text azure">
+                                    <i class="glyphicon glyphicon-time"></i>
+                                    05:40—13:30(客运西站.)
+                                </span>
+                                <span class="databox-text azure" style="margin-left: 20px">
+                                    07:50—15:40(上大连)
+                                </span>
+                                <span class="databox-text azure">
+                                    <i class="typcn typcn-directions"></i>
+                                    上下行线路
+                                </span>
+
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="item col-xs-12 col-sm-6 col-md-4 col-lg-4">
+                    <a href="/Line/LineResult?LineName=303&amp;IsUp=True">
+                        <div class="databox radius-bordered databox-shadowed databox-graded" style="height: 72px">
+                            <!--线路名称-->
+                            <div class="databox-left bg-azure" style="height: 72px">
+                                <div class="databox-piechart">
+                                    <div style="width: 50px; height: 50px; line-height: 15px;">
+                                        <span class="white" style="font-weight: 600; font-size: 15px">
+                                                <span> 303路</span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!--线路信息-->>
+                            <div class="databox-right">
+                                <span class="databox-text azure">
+                                    <i class="glyphicon glyphicon-time"></i>
+                                    07:00—14:40(客运西站.)
+                                </span>
+                                <span class="databox-text azure" style="margin-left: 20px">
+                                    09:00—17:00(石屋坑)
+                                </span>
+                                <span class="databox-text azure">
+                                    <i class="typcn typcn-directions"></i>
+                                    上下行线路
+                                </span>
+
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="item col-xs-12 col-sm-6 col-md-4 col-lg-4">
+                    <a href="/Line/LineResult?LineName=308&amp;IsUp=True">
+                        <div class="databox radius-bordered databox-shadowed databox-graded" style="height: 72px">
+                            <!--线路名称-->
+                            <div class="databox-left bg-azure" style="height: 72px">
+                                <div class="databox-piechart">
+                                    <div style="width: 50px; height: 50px; line-height: 15px;">
+                                        <span class="white" style="font-weight: 600; font-size: 15px">
+                                                <span> 308路</span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!--线路信息-->>
+                            <div class="databox-right">
+                                <span class="databox-text azure">
+                                    <i class="glyphicon glyphicon-time"></i>
+                                    06:30—16:30(新啤酒厂)
+                                </span>
+                                <span class="databox-text azure" style="margin-left: 20px">
+                                    07:20—17:20(月潭湖坝)
+                                </span>
+                                <span class="databox-text azure">
+                                    <i class="typcn typcn-directions"></i>
+                                    上下行线路
+                                </span>
+
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="item col-xs-12 col-sm-6 col-md-4 col-lg-4">
+                    <a href="/Line/LineResult?LineName=605&amp;IsUp=True">
+                        <div class="databox radius-bordered databox-shadowed databox-graded" style="height: 72px">
+                            <!--线路名称-->
+                            <div class="databox-left bg-azure" style="height: 72px">
+                                <div class="databox-piechart">
+                                    <div style="width: 50px; height: 50px; line-height: 15px;">
+                                        <span class="white" style="font-weight: 600; font-size: 15px">
+                                                <span> 605路</span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!--线路信息-->>
+                            <div class="databox-right">
+                                <span class="databox-text azure">
+                                    <i class="glyphicon glyphicon-time"></i>
+                                    06:10—17:00(客运西站.)
+                                </span>
+                                <span class="databox-text azure" style="margin-left: 20px">
+                                    07:05—17:50(阳台村委会)
+                                </span>
+                                <span class="databox-text azure">
+                                    <i class="typcn typcn-directions"></i>
+                                    上下行线路
+                                </span>
+
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="item col-xs-12 col-sm-6 col-md-4 col-lg-4">
+                    <a href="/Line/LineResult?LineName=606&amp;IsUp=True">
+                        <div class="databox radius-bordered databox-shadowed databox-graded" style="height: 72px">
+                            <!--线路名称-->
+                            <div class="databox-left bg-azure" style="height: 72px">
+                                <div class="databox-piechart">
+                                    <div style="width: 50px; height: 50px; line-height: 15px;">
+                                        <span class="white" style="font-weight: 600; font-size: 15px">
+                                                <span> 606路</span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!--线路信息-->>
+                            <div class="databox-right">
+                                <span class="databox-text azure">
+                                    <i class="glyphicon glyphicon-time"></i>
+                                    06:30—14:20(客运西站.)
+                                </span>
+                                <span class="databox-text azure" style="margin-left: 20px">
+                                    08:20—16:20(岭南乡政府)
+                                </span>
+                                <span class="databox-text azure">
+                                    <i class="typcn typcn-directions"></i>
+                                    上下行线路
+                                </span>
+
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="item col-xs-12 col-sm-6 col-md-4 col-lg-4">
+                    <a href="/Line/LineResult?LineName=206A&amp;IsUp=True">
+                        <div class="databox radius-bordered databox-shadowed databox-graded" style="height: 72px">
+                            <!--线路名称-->
+                            <div class="databox-left bg-azure" style="height: 72px">
+                                <div class="databox-piechart">
+                                    <div style="width: 50px; height: 50px; line-height: 15px;">
+                                        <span class="white" style="font-weight: 600; font-size: 15px">
+206A                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!--线路信息-->>
+                            <div class="databox-right">
+                                <span class="databox-text azure">
+                                    <i class="glyphicon glyphicon-time"></i>
+                                    07:00—15:00(客运西站.)
+                                </span>
+                                <span class="databox-text azure" style="margin-left: 20px">
+                                    08:20—16:30(迴岭)
+                                </span>
+                                <span class="databox-text azure">
+                                    <i class="typcn typcn-directions"></i>
+                                    上下行线路
+                                </span>
+
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="item col-xs-12 col-sm-6 col-md-4 col-lg-4">
+                    <a href="/Line/LineResult?LineName=208A&amp;IsUp=True">
+                        <div class="databox radius-bordered databox-shadowed databox-graded" style="height: 72px">
+                            <!--线路名称-->
+                            <div class="databox-left bg-azure" style="height: 72px">
+                                <div class="databox-piechart">
+                                    <div style="width: 50px; height: 50px; line-height: 15px;">
+                                        <span class="white" style="font-weight: 600; font-size: 15px">
+208A                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!--线路信息-->>
+                            <div class="databox-right">
+                                <span class="databox-text azure">
+                                    <i class="glyphicon glyphicon-time"></i>
+                                    07:00—15:00(千汇广场)
+                                </span>
+                                <span class="databox-text azure" style="margin-left: 20px">
+                                    08:30—16:25(里仁)
+                                </span>
+                                <span class="databox-text azure">
+                                    <i class="typcn typcn-directions"></i>
+                                    上下行线路
+                                </span>
+
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="item col-xs-12 col-sm-6 col-md-4 col-lg-4">
+                    <a href="/Line/LineResult?LineName=208B&amp;IsUp=True">
+                        <div class="databox radius-bordered databox-shadowed databox-graded" style="height: 72px">
+                            <!--线路名称-->
+                            <div class="databox-left bg-azure" style="height: 72px">
+                                <div class="databox-piechart">
+                                    <div style="width: 50px; height: 50px; line-height: 15px;">
+                                        <span class="white" style="font-weight: 600; font-size: 15px">
+208B                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!--线路信息-->>
+                            <div class="databox-right">
+                                <span class="databox-text azure">
+                                    <i class="glyphicon glyphicon-time"></i>
+                                    07:00—15:00(千汇广场)
+                                </span>
+                                <span class="databox-text azure" style="margin-left: 20px">
+                                    08:30—16:25(西村村委会)
+                                </span>
+                                <span class="databox-text azure">
+                                    <i class="typcn typcn-directions"></i>
+                                    上下行线路
+                                </span>
+
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="item col-xs-12 col-sm-6 col-md-4 col-lg-4">
+                    <a href="/Line/LineResult?LineName=5001&amp;IsUp=True">
+                        <div class="databox radius-bordered databox-shadowed databox-graded" style="height: 72px">
+                            <!--线路名称-->
+                            <div class="databox-left bg-azure" style="height: 72px">
+                                <div class="databox-piechart">
+                                    <div style="width: 50px; height: 50px; line-height: 15px;">
+                                        <span class="white" style="font-weight: 600; font-size: 15px">
+5001                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!--线路信息-->>
+                            <div class="databox-right">
+                                <span class="databox-text azure">
+                                    <i class="glyphicon glyphicon-time"></i>
+                                    06:30—18:00(客运西站)
+                                </span>
+                                <span class="databox-text azure" style="margin-left: 20px">
+                                    06:30—18:00(黄山学校)
+                                </span>
+                                <span class="databox-text azure">
+                                    <i class="typcn typcn-directions"></i>
+                                    上下行线路
+                                </span>
+
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="item col-xs-12 col-sm-6 col-md-4 col-lg-4">
+                    <a href="/Line/LineResult?LineName=5002&amp;IsUp=True">
+                        <div class="databox radius-bordered databox-shadowed databox-graded" style="height: 72px">
+                            <!--线路名称-->
+                            <div class="databox-left bg-azure" style="height: 72px">
+                                <div class="databox-piechart">
+                                    <div style="width: 50px; height: 50px; line-height: 15px;">
+                                        <span class="white" style="font-weight: 600; font-size: 15px">
+5002                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!--线路信息-->>
+                            <div class="databox-right">
+                                <span class="databox-text azure">
+                                    <i class="glyphicon glyphicon-time"></i>
+                                    18:30—20:05(客运西站)
+                                </span>
+                                <span class="databox-text azure" style="margin-left: 20px">
+                                    19:20—21:00(区医院)
+                                </span>
+                                <span class="databox-text azure">
+                                    <i class="typcn typcn-directions"></i>
+                                    上下行线路
+                                </span>
+
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="item col-xs-12 col-sm-6 col-md-4 col-lg-4">
+                    <a href="/Line/LineResult?LineName=605A&amp;IsUp=True">
+                        <div class="databox radius-bordered databox-shadowed databox-graded" style="height: 72px">
+                            <!--线路名称-->
+                            <div class="databox-left bg-azure" style="height: 72px">
+                                <div class="databox-piechart">
+                                    <div style="width: 50px; height: 50px; line-height: 15px;">
+                                        <span class="white" style="font-weight: 600; font-size: 15px">
+605A                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!--线路信息-->>
+                            <div class="databox-right">
+                                <span class="databox-text azure">
+                                    <i class="glyphicon glyphicon-time"></i>
+                                    07:00—16:00(客运西站)
+                                </span>
+                                <span class="databox-text azure" style="margin-left: 20px">
+                                    08:05—17:05(阳台村委会)
+                                </span>
+                                <span class="databox-text azure">
+                                    <i class="typcn typcn-directions"></i>
+                                    上下行线路
+                                </span>
+
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="item col-xs-12 col-sm-6 col-md-4 col-lg-4">
+                    <a href="/Line/LineResult?LineName=%E9%BB%84%E5%B1%B1%E6%97%85%E6%B8%B8%E4%B8%93%E7%BA%BF&amp;IsUp=True">
+                        <div class="databox radius-bordered databox-shadowed databox-graded" style="height: 72px">
+                            <!--线路名称-->
+                            <div class="databox-left bg-azure" style="height: 72px">
+                                <div class="databox-piechart">
+                                    <div style="width: 50px; height: 50px; line-height: 15px;">
+                                        <span class="white" style="font-weight: 600; font-size: 15px">
+黄山旅游专线                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!--线路信息-->>
+                            <div class="databox-right">
+                                <span class="databox-text azure">
+                                    <i class="glyphicon glyphicon-time"></i>
+                                    08:00—14:05(齐云山)
+                                </span>
+                                <span class="databox-text azure" style="margin-left: 20px">
+                                    10:00—16:00(东岭换乘中心)
+                                </span>
+                                <span class="databox-text azure">
+                                    <i class="typcn typcn-directions"></i>
+                                    上下行线路
+                                </span>
+
+                            </div>
+                        </div>
+                    </a>
+                </div>
+        </div>
+    </div>
+</div>
+
+
+        </div>
+    </div>
+    <div class="footer">
+    <div class="container">
+        <p>
+            Copyright &copy; 2026
+            
+            <a href="http://www.fhh.com.cn/" target="_blank" title="安徽交欣科技股份有限公司">安徽交欣科技股份有限公司</a>
+        </p>
+    </div>
+</div>
+<!--激活菜单样式-->
+
+<script>
+    $(function () {
+        $(".container").find("ul>li>a").each(function () {
+            var tag = $(this).attr("tag");
+            var controllerTag = "Line";
+            if ((tag !== undefined && controllerTag !== undefined)
+                && (tag.toLowerCase() === controllerTag.toLowerCase())) {
+                $(this).parent("li").addClass("active");
+            } else {
+                $(this).parent("li").removeClass("active");
+            }
+        });
+    });
+
+</script>
+
+    <script>
+        $(function () {
+            //页面刷新
+            $("#refresh").click(function () {
+                window.location.reload();
+            });
+        });
+    </script>
+    
+    <script>
+        $(function () {
+            $('#input-search').on('keyup', function () {
+                var rex = new RegExp($(this).val(), 'i');
+                $('.container .item').hide();
+                $('.container .item .white').filter(function () {
+                    return rex.test($(this).text());
+                }).parents(".item").show();
+            });
+        });
+    </script>
+
+</body>
+</html>

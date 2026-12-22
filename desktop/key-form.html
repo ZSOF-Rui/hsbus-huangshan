@@ -1,0 +1,289 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>设置高德地图 Key</title>
+    <style>
+      :root { color-scheme: light; }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+        background: linear-gradient(180deg, #f4f8ff 0%, #eef4ff 100%);
+        color: #0f172a;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 28px;
+      }
+      .card {
+        width: 100%;
+        max-width: 460px;
+        background: #fff;
+        border-radius: 18px;
+        box-shadow: 0 18px 50px rgba(31, 111, 235, 0.16);
+        border: 1px solid #dbe7fb;
+        padding: 28px 28px 24px;
+      }
+      h1 { font-size: 20px; margin: 0 0 6px; }
+      .sub { margin: 0 0 20px; color: #64748b; font-size: 13px; line-height: 1.7; }
+      label { display: block; font-size: 13px; color: #334155; margin: 14px 0 6px; font-weight: 600; }
+      input {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1px solid #cfdcf3;
+        font-size: 13px;
+        outline: none;
+      }
+      input:focus { border-color: #1f6feb; box-shadow: 0 0 0 3px rgba(31, 111, 235, 0.12); }
+      .hint { font-size: 12px; color: #94a3b8; margin-top: 6px; line-height: 1.6; }
+      button {
+        margin-top: 20px;
+        width: 100%;
+        padding: 11px 14px;
+        border: none;
+        border-radius: 10px;
+        background: #1f6feb;
+        color: #fff;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button:disabled { opacity: 0.65; cursor: default; }
+      .secondary {
+        margin-top: 10px;
+        background: #f1f5f9;
+        color: #334155;
+        font-weight: 500;
+      }
+      .secondary:hover { background: #e2e8f0; }
+      .status { margin-top: 14px; font-size: 13px; line-height: 1.6; min-height: 20px; }
+      .status.error { color: #dc2626; }
+      .status.ok { color: #16a34a; }
+      .steps { margin: 0; padding-left: 18px; color: #64748b; font-size: 12px; line-height: 1.8; }
+      .preview { margin-top: 12px; width: 100%; height: 200px; border: 1px solid #e2e8f0; border-radius: 8px; }
+      .preview[hidden] { display: none; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>设置高德地图 Key</h1>
+      <p class="sub">
+        桌面版不内置任何 Key，需要你使用自己的高德「Web端(JS API)」Key。填写后会先校验，通过才保存。
+      </p>
+      <label for="key">高德 JS API Key</label>
+      <input id="key" placeholder="32 位十六进制 Key" autocomplete="off" spellcheck="false" />
+      <label for="code">安全密钥（securityJsCode，推荐填写）</label>
+      <input id="code" placeholder="2021 年后申请的 Key 需要安全密钥" autocomplete="off" spellcheck="false" />
+      <p class="hint">
+        申请地址：<span>console.amap.com/dev/key/app</span> → 新建 Key → 服务平台选「Web端(JS API)」。
+        安全密钥在同一个 Key 的详情页里。
+      </p>
+      <button id="submit">校验并保存</button>
+      <button id="skip" class="secondary">稍后再说（先用列表模式）</button>
+      <div id="status" class="status"></div>
+      <div id="preview" class="preview" hidden></div>
+      <ol class="steps">
+        <li>Key 会保存在本机用户目录（config.json），不会上传到任何服务器。</li>
+        <li>校验方式：用你的 Key 向高德发一次真实请求，鉴权不通过（Key 无效、平台类型不对、安全密钥不匹配、域名白名单不符）就不会保存；当日配额用完只提示，不拦你。</li>
+        <li>没有 Key 也能用：线路、站点、实时车辆照常，只是地图区域显示为列表。</li>
+        <li>以后要填写或更换 Key：点顶栏的「地图 Key」，或在关于页的按钮，也可以按 Ctrl+Shift+K。</li>
+      </ol>
+    </div>
+    <script>
+      const keyInput = document.getElementById("key");
+      const codeInput = document.getElementById("code");
+      const submit = document.getElementById("submit");
+      const skip = document.getElementById("skip");
+      const status = document.getElementById("status");
+      const params = new URLSearchParams(location.search);
+      keyInput.value = params.get("key") || "";
+      codeInput.value = params.get("code") || "";
+      if (params.get("first") !== "1") {
+        // 从主界面主动打开时，「稍后」没有意义，改成关闭窗口
+        skip.textContent = "取消";
+      }
+
+      skip.addEventListener("click", async () => {
+        skip.disabled = true;
+        const result = await window.hsbusKey.skip();
+        if (result && result.ok === false) {
+          setStatus(result.error || "无法进入主界面", "error");
+          skip.disabled = false;
+          return;
+        }
+        setStatus("已跳过，正在启动…（可随时点顶栏「地图 Key」补填）", "ok");
+      });
+
+      function setStatus(text, kind) {
+        status.textContent = text;
+        status.className = "status" + (kind ? " " + kind : "");
+      }
+
+      /**
+       * 用一次 PlaceSearch 真实请求验证 Key：高德的错误码能直接区分「鉴权失败」和「配额/限频」。
+       * 脚本能加载不说明问题（随便一个 32 位串也能加载），必须问到服务才算校验过。
+       */
+      function probeKey(callback) {
+        const AMap = window.AMap;
+        if (!AMap) {
+          callback(new Error("高德 JS API 不可用：Key 可能无效或平台类型不对"));
+          return;
+        }
+        // 2.0 用 AMap.plugin 装载插件，1.4 才是 AMap.service，两个都兜一下
+        const load =
+          typeof AMap.plugin === "function"
+            ? (names, cb) => AMap.plugin(names, cb)
+            : typeof AMap.service === "function"
+              ? (names, cb) => AMap.service(names, cb)
+              : null;
+        if (load === null) {
+          callback(new Error("高德 JS API 版本异常，无法校验 Key"));
+          return;
+        }
+        let answered = false;
+        const reply = (error, note) => {
+          if (answered) return;
+          answered = true;
+          callback(error, note);
+        };
+        // 高德不答（断网、被墙）也要给个结论，别让按钮一直转
+        setTimeout(() => reply(new Error("高德没有在预期时间内响应：请检查网络后重试")), 18000);
+        const run = () => {
+          try {
+            const search = new AMap.PlaceSearch({ city: "黄山", citylimit: true, pageSize: 1 });
+            search.search("汽车站", (status, result) => {
+              // 高德出错时 result 直接是错误码字符串（如 INVALID_USER_KEY），成功时是 {info:"OK",..}
+              const code =
+                typeof result === "string"
+                  ? result
+                  : String((result && (result.info || result.code || result.message)) || status || "未知");
+              if (code === "OK") {
+                reply(null, "");
+                return;
+              }
+              if (/INVALID_USER_KEY|INVALID_USER_DOMAIN|INVALID_USER_SCODE|USERKEY_PLAT_NOMATCH|TSCODE|SIGNATURE|KEY_NOT_EXIST|ILLEGAL/i.test(code)) {
+                reply(
+                  new Error(
+                    "Key 校验未通过：高德返回 " +
+                      code +
+                      "。请确认 Key 的平台类型是「Web端(JS API)」；若提示 INVALID_USER_DOMAIN，需在高德控制台把域名白名单留空或加入本机地址",
+                  ),
+                );
+                return;
+              }
+              // 能拿到业务错误码说明鉴权已经过了，剩下多半是当日配额或限频，不该拦住保存
+              reply(null, "Key 可用；高德另提示 " + code + "（多为当日查询配额或限频，不影响地图显示）");
+            });
+          } catch (error) {
+            reply(error instanceof Error ? error : new Error(String(error)));
+          }
+        };
+        try {
+          load(["AMap.PlaceSearch"], run);
+        } catch (error) {
+          reply(error instanceof Error ? error : new Error(String(error)));
+        }
+      }
+
+      function loadAmap(key, code, timeoutMs) {
+        return new Promise((resolve, reject) => {
+          if (code) {
+            window._AMapSecurityConfig = { securityJsCode: code };
+          }
+          // 容器必须真实可见：离屏（left:-9999px）或落在折叠线以下的 div 不参与绘制，高德 map 的 complete 事件永远不来
+          const container = document.getElementById("preview");
+          container.innerHTML = "";
+          container.hidden = false;
+          container.scrollIntoView({ block: "center" });
+          let settled = false;
+          const timer = setTimeout(() => {
+            if (settled) return;
+            settled = true;
+            reject(new Error("加载高德地图超时：请检查网络，或确认 Key/安全密钥是否匹配"));
+          }, timeoutMs);
+          const done = (error, note) => {
+            if (settled) return;
+            settled = true;
+            clearTimeout(timer);
+            if (error) reject(error);
+            else resolve(note || "");
+          };
+          const script = document.createElement("script");
+          script.src = "https://webapi.amap.com/maps?v=2.0&key=" + encodeURIComponent(key);
+          script.onerror = () => done(new Error("高德 JS API 脚本加载失败：请检查网络"));
+          script.onload = () => {
+            try {
+              if (!window.AMap) {
+                done(new Error("高德 JS API 不可用：Key 可能无效或平台类型不对"));
+                return;
+              }
+              // 预览图尽力渲染：瓦片慢只影响观感，判定交给 PlaceSearch，不能拿渲染超时误杀可用的 Key
+              let rendered = false;
+              let map = null;
+              try {
+                map = new window.AMap.Map(container, { zoom: 10, center: [118.3, 29.7] });
+                map.on("complete", () => {
+                  rendered = true;
+                });
+              } catch (e) {
+                done(null, "Key 可用，但这次地图预览没能建起来（不影响使用）");
+                return;
+              }
+              probeKey((error, note) => {
+                if (error) {
+                  done(error);
+                  return;
+                }
+                if (rendered) {
+                  done(null, note);
+                  return;
+                }
+                setTimeout(() => done(null, note), 4000);
+                map.on("complete", () => done(null, note));
+              });
+            } catch (error) {
+              done(error instanceof Error ? error : new Error(String(error)));
+            }
+          };
+          document.head.appendChild(script);
+        });
+      }
+
+      submit.addEventListener("click", async () => {
+        const key = keyInput.value.trim();
+        const code = codeInput.value.trim();
+        if (!key) {
+          setStatus("请先填写 Key", "error");
+          return;
+        }
+        if (!/^[0-9a-fA-F]{32}$/.test(key)) {
+          setStatus("Key 格式不对：应为 32 位十六进制字符串", "error");
+          return;
+        }
+        submit.disabled = true;
+        keyInput.disabled = true;
+        codeInput.disabled = true;
+        setStatus("正在校验 Key（向高德发一次真实请求）…");
+        try {
+          const note = await loadAmap(key, code, 25000);
+          setStatus((note === "" ? "校验通过" : note) + "，正在保存…", "ok");
+          const result = await window.hsbusKey.save(key, code);
+          if (result && result.ok === false) {
+            throw new Error(result.error || "保存失败");
+          }
+          setStatus("已保存，正在启动…", "ok");
+        } catch (error) {
+          document.getElementById("preview").hidden = true;
+          setStatus((error && error.message) || "校验失败，请检查 Key 与安全密钥", "error");
+          submit.disabled = false;
+          keyInput.disabled = false;
+          codeInput.disabled = false;
+        }
+      });
+    </script>
+  </body>
+</html>

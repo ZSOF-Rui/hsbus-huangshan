@@ -1,0 +1,184 @@
+{
+  "retcode": "0",
+  "retmsg": "成功",
+  "cityId": null,
+  "cityName": null,
+  "size": null,
+  "data": {
+    "routeCode": "59",
+    "reverseRouteCode": "68",
+    "routeName": "10路 洋田专线",
+    "origin": "洋田",
+    "terminal": "市政转盘",
+    "firstBus": "08:10:00",
+    "lastBus": "16:03:00",
+    "price": "0.0元",
+    "model": null,
+    "dispatchStartTime": null,
+    "stops": [
+      {
+        "stopCode": "200301",
+        "stopName": "洋田",
+        "seqNo": 1,
+        "nearestStop": false,
+        "curStop": false,
+        "onStopBus": false,
+        "outStopBus": false
+      },
+      {
+        "stopCode": "200304",
+        "stopName": "汪家桥村",
+        "seqNo": 2,
+        "nearestStop": false,
+        "curStop": false,
+        "onStopBus": false,
+        "outStopBus": false
+      },
+      {
+        "stopCode": "200204",
+        "stopName": "巷联村",
+        "seqNo": 3,
+        "nearestStop": false,
+        "curStop": false,
+        "onStopBus": false,
+        "outStopBus": false
+      },
+      {
+        "stopCode": "200293",
+        "stopName": "燕窝里",
+        "seqNo": 4,
+        "nearestStop": false,
+        "curStop": false,
+        "onStopBus": false,
+        "outStopBus": false
+      },
+      {
+        "stopCode": "200255",
+        "stopName": "饶村南山组",
+        "seqNo": 5,
+        "nearestStop": false,
+        "curStop": false,
+        "onStopBus": false,
+        "outStopBus": false
+      },
+      {
+        "stopCode": "200361",
+        "stopName": "沟村大路组",
+        "seqNo": 6,
+        "nearestStop": false,
+        "curStop": false,
+        "onStopBus": false,
+        "outStopBus": false
+      },
+      {
+        "stopCode": "200269",
+        "stopName": "西冲组",
+        "seqNo": 7,
+        "nearestStop": false,
+        "curStop": false,
+        "onStopBus": false,
+        "outStopBus": false
+      },
+      {
+        "stopCode": "200265",
+        "stopName": "蒋家山",
+        "seqNo": 8,
+        "nearestStop": false,
+        "curStop": false,
+        "onStopBus": false,
+        "outStopBus": false
+      },
+      {
+        "stopCode": "200297",
+        "stopName": "轩文学校",
+        "seqNo": 9,
+        "nearestStop": false,
+        "curStop": false,
+        "onStopBus": false,
+        "outStopBus": false
+      },
+      {
+        "stopCode": "200006",
+        "stopName": "太平假日",
+        "seqNo": 10,
+        "nearestStop": false,
+        "curStop": false,
+        "onStopBus": false,
+        "outStopBus": false
+      },
+      {
+        "stopCode": "200005",
+        "stopName": "政务新区",
+        "seqNo": 11,
+        "nearestStop": false,
+        "curStop": false,
+        "onStopBus": false,
+        "outStopBus": false
+      },
+      {
+        "stopCode": "200004",
+        "stopName": "轩辕国际酒店",
+        "seqNo": 12,
+        "nearestStop": false,
+        "curStop": false,
+        "onStopBus": false,
+        "outStopBus": false
+      },
+      {
+        "stopCode": "200003",
+        "stopName": "北海公馆",
+        "seqNo": 13,
+        "nearestStop": false,
+        "curStop": false,
+        "onStopBus": false,
+        "outStopBus": false
+      },
+      {
+        "stopCode": "200002",
+        "stopName": "步行街口",
+        "seqNo": 14,
+        "nearestStop": false,
+        "curStop": false,
+        "onStopBus": false,
+        "outStopBus": false
+      },
+      {
+        "stopCode": "200013",
+        "stopName": "太平盛世",
+        "seqNo": 15,
+        "nearestStop": true,
+        "curStop": true,
+        "onStopBus": false,
+        "outStopBus": false
+      },
+      {
+        "stopCode": "200020",
+        "stopName": "昌盛市场",
+        "seqNo": 16,
+        "nearestStop": false,
+        "curStop": false,
+        "onStopBus": false,
+        "outStopBus": false
+      },
+      {
+        "stopCode": "200329",
+        "stopName": "市政转盘",
+        "seqNo": 17,
+        "nearestStop": false,
+        "curStop": false,
+        "onStopBus": false,
+        "outStopBus": false
+      }
+    ],
+    "buses": [
+      {
+        "licensePlate": null,
+        "model": "4",
+        "last": null,
+        "distance": null,
+        "arriveTime": "",
+        "dispatchStartTime": ""
+      }
+    ]
+  }
+}

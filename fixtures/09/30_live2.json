@@ -1,0 +1,114 @@
+{
+  "s1": {
+    "7": {
+      "name": "城市1路",
+      "buses": 1,
+      "curStop": "步行街口(序9)",
+      "model": "4",
+      "licensePlate": null,
+      "arriveTime": "",
+      "dispatchStartTime": ""
+    },
+    "10": {
+      "name": "城市2路",
+      "buses": 1,
+      "curStop": "太平盛世(序8)",
+      "model": "4",
+      "licensePlate": null,
+      "arriveTime": "",
+      "dispatchStartTime": ""
+    },
+    "13": {
+      "name": "城市3路",
+      "buses": 1,
+      "curStop": "市政转盘(序6)",
+      "model": "4",
+      "licensePlate": null,
+      "arriveTime": "",
+      "dispatchStartTime": ""
+    },
+    "43": {
+      "name": "5路 焦村专线",
+      "buses": 1,
+      "curStop": "太平盛世(序20)",
+      "model": "4",
+      "licensePlate": null,
+      "arriveTime": "",
+      "dispatchStartTime": ""
+    },
+    "59": {
+      "name": "10路 洋田专线",
+      "buses": 1,
+      "curStop": "太平盛世(序15)",
+      "model": "4",
+      "licensePlate": null,
+      "arriveTime": "",
+      "dispatchStartTime": ""
+    },
+    "65": {
+      "name": "9路 太平湖环线",
+      "buses": 1,
+      "curStop": "市政转盘(序46)",
+      "model": "4",
+      "licensePlate": null,
+      "arriveTime": "",
+      "dispatchStartTime": ""
+    }
+  },
+  "s2": {
+    "7": {
+      "name": "城市1路",
+      "buses": 1,
+      "curStop": "步行街口(序9)",
+      "model": "4",
+      "licensePlate": null,
+      "arriveTime": "",
+      "dispatchStartTime": ""
+    },
+    "10": {
+      "name": "城市2路",
+      "buses": 1,
+      "curStop": "太平盛世(序8)",
+      "model": "4",
+      "licensePlate": null,
+      "arriveTime": "",
+      "dispatchStartTime": ""
+    },
+    "13": {
+      "name": "城市3路",
+      "buses": 1,
+      "curStop": "市政转盘(序6)",
+      "model": "4",
+      "licensePlate": null,
+      "arriveTime": "",
+      "dispatchStartTime": ""
+    },
+    "43": {
+      "name": "5路 焦村专线",
+      "buses": 1,
+      "curStop": "太平盛世(序20)",
+      "model": "4",
+      "licensePlate": null,
+      "arriveTime": "",
+      "dispatchStartTime": ""
+    },
+    "59": {
+      "name": "10路 洋田专线",
+      "buses": 1,
+      "curStop": "太平盛世(序15)",
+      "model": "4",
+      "licensePlate": null,
+      "arriveTime": "",
+      "dispatchStartTime": ""
+    },
+    "65": {
+      "name": "9路 太平湖环线",
+      "buses": 1,
+      "curStop": "市政转盘(序46)",
+      "model": "4",
+      "licensePlate": null,
+      "arriveTime": "",
+      "dispatchStartTime": ""
+    }
+  }
+}

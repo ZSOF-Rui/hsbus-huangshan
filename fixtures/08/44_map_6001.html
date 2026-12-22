@@ -1,0 +1,1956 @@
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+  <head>
+    <base href="https://tsgj.weixin4bus.com:50006/LineServer/">
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta http-equiv="pragma" content="no-cache">
+	<meta http-equiv="cache-control" content="no-cache">
+	<meta http-equiv="expires" content="0">    
+    <meta name='viewport' content='width=device-width, minimum-scale=1.0, maximum-scale=2.0'/>
+    <script type="text/javascript" src="http://api.map.baidu.com/api?v=2.0&ak=VBKn3dG7rN3bH5fS6P9isq21"></script>
+	<script type="text/javascript" src="/LineServer/js/convertor.js"></script>
+    <title>长运交运查询系统</title>
+
+	<link href="css/style.css" type="text/css" rel="stylesheet">	
+	<style type="text/css">		
+		#allmap{height:500;width:100%}			
+	</style>
+
+  </head>	
+  
+  <body style="text-align:center" bgcolor="#D9F4FB">
+	
+	<div align="center" style="margin-top:10px;">
+  	<table width="100%" align="center" cellspacing="0" cellpadding="20">				
+				
+			<tr >
+				<td align="center">
+					请选择要查询的线路：
+					<select name="queryLines" id="queryLines" style="height:28px;width:280px;font-size:1.1em">
+						
+										<option  value=5001>黄山学校-休宁5001</option>	
+							
+										<option  value=5002>屯溪区医院-休宁5002</option>	
+							
+										<option selected="selected" value=6001>屯溪-牌头(6001)</option>	
+									
+										<option  value=6002>屯溪-广场6002(含夜班</option>	
+							
+										<option  value=6006>黄山北站-徽州古城(游1路）</option>	
+							
+					</select>
+					<input style="height:28px;font-size:1.1em;" type="button"  value="&nbsp&nbsp&nbsp地图查询&nbsp&nbsp&nbsp"  onclick="QueryBaidu();">
+					<input style="height:28px;font-size:1.1em;" type="button"  value="&nbsp&nbsp&nbsp列表查询&nbsp&nbsp&nbsp"  onclick="QueryShow();">
+				
+				</td>
+				
+			</tr>
+
+
+
+
+			<tr>
+				<td align="center">
+					
+					<img src="images/busicon1.png"  />运行区间：黄山市客运总站
+						---歙县牌头交管站&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+				</td>
+				
+			</tr>
+			<tr>
+				<td align="center">
+					<img src="images/busicon2.png"  />运行区间：歙县牌头交管站
+						---黄山市客运总站
+				</td>
+				
+			</tr>
+			
+			
+			
+			<tr>
+				<td>
+					<div id="allmap" align="center" ></div>
+						<script type="text/javascript">
+							//创建百度地图
+							var map = new BMap.Map("allmap");
+							//创建中心点坐标
+							var point = new BMap.Point(117.940039338809,37.6866175156193);
+							//初始化百度地图
+							map.centerAndZoom(point, 15);
+							map.enableScrollWheelZoom(true);
+							//上下行
+							var sxx=0;
+							var lineCode=6001;
+							//下标索引
+							var indx=1;
+							//总数
+							var sum=0;
+							if(sxx=="0"){
+								
+						       			sum=48;
+						       			var jdsz = parseInt(70972728) / 600000;// 经度整数
+										var wdsz = parseInt(17839329) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(70972728) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17839329) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(70975069) / 600000;// 经度整数
+										var wdsz = parseInt(17834626) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(70975069) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17834626) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(70983916) / 600000;// 经度整数
+										var wdsz = parseInt(17833905) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(70983916) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17833905) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(70990771) / 600000;// 经度整数
+										var wdsz = parseInt(17834085) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(70990771) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17834085) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(70993641) / 600000;// 经度整数
+										var wdsz = parseInt(17834296) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(70993641) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17834296) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(70998613) / 600000;// 经度整数
+										var wdsz = parseInt(17834373) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(70998613) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17834373) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71001143) / 600000;// 经度整数
+										var wdsz = parseInt(17835662) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71001143) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17835662) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71004173) / 600000;// 经度整数
+										var wdsz = parseInt(17837459) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71004173) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17837459) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71007127) / 600000;// 经度整数
+										var wdsz = parseInt(17839512) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71007127) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17839512) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71013152) / 600000;// 经度整数
+										var wdsz = parseInt(17854678) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71013152) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17854678) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71016708) / 600000;// 经度整数
+										var wdsz = parseInt(17859556) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71016708) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17859556) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71014400) / 600000;// 经度整数
+										var wdsz = parseInt(17863717) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71014400) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17863717) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71013184) / 600000;// 经度整数
+										var wdsz = parseInt(17873128) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71013184) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17873128) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71009213) / 600000;// 经度整数
+										var wdsz = parseInt(17878680) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71009213) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17878680) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71006795) / 600000;// 经度整数
+										var wdsz = parseInt(17880167) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71006795) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17880167) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71001842) / 600000;// 经度整数
+										var wdsz = parseInt(17886975) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71001842) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17886975) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71002677) / 600000;// 经度整数
+										var wdsz = parseInt(17890670) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71002677) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17890670) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71004003) / 600000;// 经度整数
+										var wdsz = parseInt(17893851) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71004003) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17893851) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71007436) / 600000;// 经度整数
+										var wdsz = parseInt(17896888) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71007436) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17896888) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71010534) / 600000;// 经度整数
+										var wdsz = parseInt(17900698) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71010534) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17900698) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71012994) / 600000;// 经度整数
+										var wdsz = parseInt(17902436) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71012994) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17902436) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71015441) / 600000;// 经度整数
+										var wdsz = parseInt(17903956) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71015441) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17903956) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71019038) / 600000;// 经度整数
+										var wdsz = parseInt(17906272) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71019038) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17906272) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71024470) / 600000;// 经度整数
+										var wdsz = parseInt(17909343) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71024470) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17909343) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71028625) / 600000;// 经度整数
+										var wdsz = parseInt(17911288) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71028625) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17911288) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71034246) / 600000;// 经度整数
+										var wdsz = parseInt(17913752) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71034246) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17913752) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71037784) / 600000;// 经度整数
+										var wdsz = parseInt(17914039) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71037784) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17914039) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71041205) / 600000;// 经度整数
+										var wdsz = parseInt(17914145) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71041205) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17914145) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71044013) / 600000;// 经度整数
+										var wdsz = parseInt(17915246) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71044013) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17915246) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71045464) / 600000;// 经度整数
+										var wdsz = parseInt(17917499) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71045464) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17917499) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71048661) / 600000;// 经度整数
+										var wdsz = parseInt(17916950) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71048661) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17916950) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71051959) / 600000;// 经度整数
+										var wdsz = parseInt(17919044) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71051959) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17919044) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71053278) / 600000;// 经度整数
+										var wdsz = parseInt(17920935) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71053278) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17920935) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71054594) / 600000;// 经度整数
+										var wdsz = parseInt(17923147) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71054594) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17923147) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71056263) / 600000;// 经度整数
+										var wdsz = parseInt(17925280) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71056263) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17925280) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71061734) / 600000;// 经度整数
+										var wdsz = parseInt(17928349) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71061734) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17928349) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71065651) / 600000;// 经度整数
+										var wdsz = parseInt(17929696) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71065651) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17929696) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71068881) / 600000;// 经度整数
+										var wdsz = parseInt(17930576) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71068881) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17930576) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71074998) / 600000;// 经度整数
+										var wdsz = parseInt(17933494) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71074998) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17933494) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71079277) / 600000;// 经度整数
+										var wdsz = parseInt(17935120) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71079277) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17935120) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71081787) / 600000;// 经度整数
+										var wdsz = parseInt(17935959) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71081787) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17935959) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71081746) / 600000;// 经度整数
+										var wdsz = parseInt(17938433) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71081746) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17938433) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71081578) / 600000;// 经度整数
+										var wdsz = parseInt(17940306) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71081578) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17940306) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71080852) / 600000;// 经度整数
+										var wdsz = parseInt(17943526) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71080852) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17943526) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71081894) / 600000;// 经度整数
+										var wdsz = parseInt(17947273) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71081894) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17947273) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71083718) / 600000;// 经度整数
+										var wdsz = parseInt(17949600) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71083718) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17949600) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71085006) / 600000;// 经度整数
+										var wdsz = parseInt(17951375) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71085006) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17951375) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71085823) / 600000;// 经度整数
+										var wdsz = parseInt(17953021) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71085823) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17953021) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						      
+							}else{
+								
+						       			sum=48;
+						       			var jdsz = parseInt(70972958) / 600000;// 经度整数
+										var wdsz = parseInt(17839169) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(70972958) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17839169) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(70974943) / 600000;// 经度整数
+										var wdsz = parseInt(17835154) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(70974943) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17835154) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(70984010) / 600000;// 经度整数
+										var wdsz = parseInt(17833981) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(70984010) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17833981) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(70991867) / 600000;// 经度整数
+										var wdsz = parseInt(17834377) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(70991867) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17834377) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(70993650) / 600000;// 经度整数
+										var wdsz = parseInt(17834360) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(70993650) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17834360) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(70999474) / 600000;// 经度整数
+										var wdsz = parseInt(17834909) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(70999474) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17834909) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71001139) / 600000;// 经度整数
+										var wdsz = parseInt(17835805) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71001139) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17835805) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71005558) / 600000;// 经度整数
+										var wdsz = parseInt(17838418) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71005558) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17838418) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71007473) / 600000;// 经度整数
+										var wdsz = parseInt(17839887) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71007473) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17839887) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71013283) / 600000;// 经度整数
+										var wdsz = parseInt(17854968) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71013283) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17854968) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71017111) / 600000;// 经度整数
+										var wdsz = parseInt(17860270) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71017111) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17860270) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71014356) / 600000;// 经度整数
+										var wdsz = parseInt(17863431) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71014356) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17863431) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71013159) / 600000;// 经度整数
+										var wdsz = parseInt(17873131) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71013159) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17873131) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71008938) / 600000;// 经度整数
+										var wdsz = parseInt(17878767) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71008938) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17878767) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71006539) / 600000;// 经度整数
+										var wdsz = parseInt(17880350) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71006539) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17880350) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71001817) / 600000;// 经度整数
+										var wdsz = parseInt(17887370) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71001817) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17887370) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71002773) / 600000;// 经度整数
+										var wdsz = parseInt(17891152) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71002773) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17891152) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71004746) / 600000;// 经度整数
+										var wdsz = parseInt(17894435) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71004746) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17894435) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71007680) / 600000;// 经度整数
+										var wdsz = parseInt(17897360) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71007680) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17897360) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71010937) / 600000;// 经度整数
+										var wdsz = parseInt(17901180) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71010937) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17901180) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71013146) / 600000;// 经度整数
+										var wdsz = parseInt(17902612) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71013146) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17902612) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71015558) / 600000;// 经度整数
+										var wdsz = parseInt(17904115) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71015558) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17904115) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71019282) / 600000;// 经度整数
+										var wdsz = parseInt(17906500) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71019282) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17906500) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71025761) / 600000;// 经度整数
+										var wdsz = parseInt(17909992) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71025761) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17909992) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71029485) / 600000;// 经度整数
+										var wdsz = parseInt(17911762) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71029485) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17911762) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71033336) / 600000;// 经度整数
+										var wdsz = parseInt(17913643) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71033336) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17913643) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71037966) / 600000;// 经度整数
+										var wdsz = parseInt(17914089) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71037966) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17914089) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71040402) / 600000;// 经度整数
+										var wdsz = parseInt(17914138) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71040402) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17914138) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71044019) / 600000;// 经度整数
+										var wdsz = parseInt(17915849) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71044019) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17915849) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71045781) / 600000;// 经度整数
+										var wdsz = parseInt(17917488) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71045781) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17917488) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71049144) / 600000;// 经度整数
+										var wdsz = parseInt(17917309) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71049144) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17917309) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71052239) / 600000;// 经度整数
+										var wdsz = parseInt(17919454) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71052239) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17919454) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71053556) / 600000;// 经度整数
+										var wdsz = parseInt(17921500) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71053556) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17921500) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71055195) / 600000;// 经度整数
+										var wdsz = parseInt(17924254) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71055195) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17924254) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71056263) / 600000;// 经度整数
+										var wdsz = parseInt(17925280) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71056263) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17925280) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71061907) / 600000;// 经度整数
+										var wdsz = parseInt(17928559) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71061907) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17928559) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71064376) / 600000;// 经度整数
+										var wdsz = parseInt(17929478) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71064376) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17929478) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71067612) / 600000;// 经度整数
+										var wdsz = parseInt(17930253) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71067612) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17930253) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71075156) / 600000;// 经度整数
+										var wdsz = parseInt(17933685) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71075156) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17933685) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71079898) / 600000;// 经度整数
+										var wdsz = parseInt(17935259) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71079898) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17935259) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71081393) / 600000;// 经度整数
+										var wdsz = parseInt(17935974) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71081393) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17935974) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71081717) / 600000;// 经度整数
+										var wdsz = parseInt(17938527) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71081717) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17938527) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71081565) / 600000;// 经度整数
+										var wdsz = parseInt(17940215) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71081565) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17940215) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71080820) / 600000;// 经度整数
+										var wdsz = parseInt(17943299) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71080820) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17943299) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71081878) / 600000;// 经度整数
+										var wdsz = parseInt(17947325) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71081878) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17947325) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71083808) / 600000;// 经度整数
+										var wdsz = parseInt(17949767) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71083808) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17949767) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71084955) / 600000;// 经度整数
+										var wdsz = parseInt(17951362) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71084955) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17951362) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						       			sum=48;
+						       			var jdsz = parseInt(71085823) / 600000;// 经度整数
+										var wdsz = parseInt(17953021) / 600000;// 纬度整数
+										var jdsd = jdsz + (parseInt(71085823) - jdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+										var wdsd = wdsz + (parseInt(17953021) - wdsz * 600000) / 1000000.0 * 100 / 60;// 经度：整数+小数
+						       			var point = new BMap.Point(jdsd,wdsd);
+										BMap.Convertor.translate(point,0,translateCallback,indx);
+										indx++;  
+								
+						
+							}
+	
+							//处理完成坐标的回调参数
+							var kk=0;
+							var points= [sum];
+							function translateCallback(point,k){
+								kk++;
+								printPoint(point);
+								printText(point,k);
+								points[k-1]=point;
+								if(kk==sum){
+									printLines(points);
+									map.setCenter(point);
+								}
+							}
+							//打印站点坐标
+							function printPoint(point){
+								//var marker = new BMap.Marker(point); 
+								//map.addOverlay(marker);
+							
+								var icon = new BMap.Icon("images/stations.png", new BMap.Size(20,20));
+								var marker = new BMap.Marker(point,{icon:icon});  // 创建标注
+								map.addOverlay(marker);
+							}
+	
+							//打印站点名字
+							function printText(point,k){
+								if(sxx=="0"){
+									
+						       				if ("1"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("黄山市客运总站", opts); 
+												map.addOverlay(label);
+						       				}
+									
+						       				if ("2"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("资口亭", opts); 
+												map.addOverlay(label);
+						       				}
+									
+						       				if ("3"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("市政处", opts); 
+												map.addOverlay(label);
+						       				}
+									
+						       				if ("4"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("火车站", opts); 
+												map.addOverlay(label);
+						       				}
+									
+						       				if ("5"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("中石化环北站", opts); 
+												map.addOverlay(label);
+						       				}
+									
+						       				if ("6"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("屯光转盘", opts); 
+												map.addOverlay(label);
+						       				}
+									
+						       				if ("7"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("绿地滨江一号", opts); 
+												map.addOverlay(label);
+						       				}
+									
+						       				if ("8"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("金太阳市场", opts); 
+												map.addOverlay(label);
+						       				}
+									
+						       				if ("9"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("市人力资源市场", opts); 
+												map.addOverlay(label);
+						       				}
+									
+						       				if ("10"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("下草市", opts); 
+												map.addOverlay(label);
+						       				}
+									
+						       				if ("11"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("篁墩", opts); 
+												map.addOverlay(label);
+						       				}
+									
+						       				if ("12"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("小练坞", opts); 
+												map.addOverlay(label);
+						       				}
+									
+						       				if ("13"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("罗田", opts); 
+												map.addOverlay(label);
+						       				}
+									
+						       				if ("14"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("新华联丽景酒店", opts); 
+												map.addOverlay(label);
+						       				}
+									
+						       				if ("15"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("新安华庭", opts); 
+												map.addOverlay(label);
+						       				}
+									
+						       				if ("16"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("徽州区交警大队", opts); 
+												map.addOverlay(label);
+						       				}
+									
+						       				if ("17"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("徽州区工行", opts); 
+												map.addOverlay(label);
+						       				}
+									
+						       				if ("18"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("徽州区农行", opts); 
+												map.addOverlay(label);
+						       				}
+									
+						       				if ("19"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("岩寺汽车站", opts); 
+												map.addOverlay(label);
+						       				}
+									
+						       				if ("20"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("永佳科技园", opts); 
+												map.addOverlay(label);
+						       				}
+									
+						       				if ("21"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("芭蕉坦", opts); 
+												map.addOverlay(label);
+						       				}
+									
+						       				if ("22"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("瑶村", opts); 
+												map.addOverlay(label);
+						       				}
+									
+						       				if ("23"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("里光山", opts); 
+												map.addOverlay(label);
+						       				}
+									
+						       				if ("24"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("红门里", opts); 
+												map.addOverlay(label);
+						       				}
+									
+						       				if ("25"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("歙采缤纷产业园", opts); 
+												map.addOverlay(label);
+						       				}
+									
+						       				if ("26"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("歙县公路客运站", opts); 
+												map.addOverlay(label);
+						       				}
+									
+						       				if ("27"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("歙县交通运输局", opts); 
+												map.addOverlay(label);
+						       				}
+									
+						       				if ("28"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("艺术品市场", opts); 
+												map.addOverlay(label);
+						       				}
+									
+						       				if ("29"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("张曙音乐广场", opts); 
+												map.addOverlay(label);
+						       				}
+									
+						       				if ("30"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("歙县人民政府", opts); 
+												map.addOverlay(label);
+						       				}
+									
+						       				if ("31"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("丰乐西园", opts); 
+												map.addOverlay(label);
+						       				}
+									
+						       				if ("32"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("歙县林业局", opts); 
+												map.addOverlay(label);
+						       				}
+									
+						       				if ("33"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("歙县饭店", opts); 
+												map.addOverlay(label);
+						       				}
+									
+						       				if ("34"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("歙县公安局", opts); 
+												map.addOverlay(label);
+						       				}
+									
+						       				if ("35"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("歙州广场", opts); 
+												map.addOverlay(label);
+						       				}
+									
+						       				if ("36"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("歙县人民医院", opts); 
+												map.addOverlay(label);
+						       				}
+									
+						       				if ("37"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("农商银行", opts); 
+												map.addOverlay(label);
+						       				}
+									
+						       				if ("38"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("城东加油站", opts); 
+												map.addOverlay(label);
+						       				}
+									
+						       				if ("39"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("诚瑞江苑", opts); 
+												map.addOverlay(label);
+						       				}
+									
+						       				if ("40"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("桂林中学", opts); 
+												map.addOverlay(label);
+						       				}
+									
+						       				if ("41"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("金三角", opts); 
+												map.addOverlay(label);
+						       				}
+									
+						       				if ("42"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("新塘", opts); 
+												map.addOverlay(label);
+						       				}
+									
+						       				if ("43"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("忠塘", opts); 
+												map.addOverlay(label);
+						       				}
+									
+						       				if ("44"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("现代学校", opts); 
+												map.addOverlay(label);
+						       				}
+									
+						       				if ("45"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("芳村", opts); 
+												map.addOverlay(label);
+						       				}
+									
+						       				if ("46"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("桂林林场", opts); 
+												map.addOverlay(label);
+						       				}
+									
+						       				if ("47"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("红旗", opts); 
+												map.addOverlay(label);
+						       				}
+									
+						       				if ("48"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("歙县牌头交管站", opts); 
+												map.addOverlay(label);
+						       				}
+									
+						       }else{
+						       		
+						       				if ("1"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("黄山市客运总站", opts); 
+												map.addOverlay(label);
+						       				}
+						       		
+						       				if ("2"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("资口亭", opts); 
+												map.addOverlay(label);
+						       				}
+						       		
+						       				if ("3"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("市政处", opts); 
+												map.addOverlay(label);
+						       				}
+						       		
+						       				if ("4"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("火车站", opts); 
+												map.addOverlay(label);
+						       				}
+						       		
+						       				if ("5"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("中石化环北站", opts); 
+												map.addOverlay(label);
+						       				}
+						       		
+						       				if ("6"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("屯光转盘", opts); 
+												map.addOverlay(label);
+						       				}
+						       		
+						       				if ("7"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("绿地滨江一号", opts); 
+												map.addOverlay(label);
+						       				}
+						       		
+						       				if ("8"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("金太阳市场", opts); 
+												map.addOverlay(label);
+						       				}
+						       		
+						       				if ("9"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("市人力资源市场", opts); 
+												map.addOverlay(label);
+						       				}
+						       		
+						       				if ("10"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("下草市", opts); 
+												map.addOverlay(label);
+						       				}
+						       		
+						       				if ("11"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("篁墩", opts); 
+												map.addOverlay(label);
+						       				}
+						       		
+						       				if ("12"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("小练坞", opts); 
+												map.addOverlay(label);
+						       				}
+						       		
+						       				if ("13"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("罗田", opts); 
+												map.addOverlay(label);
+						       				}
+						       		
+						       				if ("14"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("新华联丽景酒店", opts); 
+												map.addOverlay(label);
+						       				}
+						       		
+						       				if ("15"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("新安华庭", opts); 
+												map.addOverlay(label);
+						       				}
+						       		
+						       				if ("16"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("徽州区交警大队", opts); 
+												map.addOverlay(label);
+						       				}
+						       		
+						       				if ("17"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("徽州区工行", opts); 
+												map.addOverlay(label);
+						       				}
+						       		
+						       				if ("18"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("徽州区农行", opts); 
+												map.addOverlay(label);
+						       				}
+						       		
+						       				if ("19"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("岩寺汽车站", opts); 
+												map.addOverlay(label);
+						       				}
+						       		
+						       				if ("20"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("永佳科技园", opts); 
+												map.addOverlay(label);
+						       				}
+						       		
+						       				if ("21"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("芭蕉坦", opts); 
+												map.addOverlay(label);
+						       				}
+						       		
+						       				if ("22"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("瑶村", opts); 
+												map.addOverlay(label);
+						       				}
+						       		
+						       				if ("23"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("里光山", opts); 
+												map.addOverlay(label);
+						       				}
+						       		
+						       				if ("24"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("红门里", opts); 
+												map.addOverlay(label);
+						       				}
+						       		
+						       				if ("25"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("歙采缤纷产业园", opts); 
+												map.addOverlay(label);
+						       				}
+						       		
+						       				if ("26"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("歙县公路客运站", opts); 
+												map.addOverlay(label);
+						       				}
+						       		
+						       				if ("27"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("歙县交通运输局", opts); 
+												map.addOverlay(label);
+						       				}
+						       		
+						       				if ("28"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("艺术品市场", opts); 
+												map.addOverlay(label);
+						       				}
+						       		
+						       				if ("29"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("张曙音乐广场", opts); 
+												map.addOverlay(label);
+						       				}
+						       		
+						       				if ("30"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("歙县人民政府", opts); 
+												map.addOverlay(label);
+						       				}
+						       		
+						       				if ("31"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("丰乐西园", opts); 
+												map.addOverlay(label);
+						       				}
+						       		
+						       				if ("32"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("歙县林业局", opts); 
+												map.addOverlay(label);
+						       				}
+						       		
+						       				if ("33"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("歙县饭店", opts); 
+												map.addOverlay(label);
+						       				}
+						       		
+						       				if ("34"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("歙县公安局", opts); 
+												map.addOverlay(label);
+						       				}
+						       		
+						       				if ("35"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("歙州广场", opts); 
+												map.addOverlay(label);
+						       				}
+						       		
+						       				if ("36"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("歙县人民医院", opts); 
+												map.addOverlay(label);
+						       				}
+						       		
+						       				if ("37"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("农商银行", opts); 
+												map.addOverlay(label);
+						       				}
+						       		
+						       				if ("38"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("城东加油站", opts); 
+												map.addOverlay(label);
+						       				}
+						       		
+						       				if ("39"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("诚瑞江苑", opts); 
+												map.addOverlay(label);
+						       				}
+						       		
+						       				if ("40"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("桂林中学", opts); 
+												map.addOverlay(label);
+						       				}
+						       		
+						       				if ("41"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("金三角", opts); 
+												map.addOverlay(label);
+						       				}
+						       		
+						       				if ("42"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("新塘", opts); 
+												map.addOverlay(label);
+						       				}
+						       		
+						       				if ("43"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("忠塘", opts); 
+												map.addOverlay(label);
+						       				}
+						       		
+						       				if ("44"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("现代学校", opts); 
+												map.addOverlay(label);
+						       				}
+						       		
+						       				if ("45"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("芳村", opts); 
+												map.addOverlay(label);
+						       				}
+						       		
+						       				if ("46"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("桂林林场", opts); 
+												map.addOverlay(label);
+						       				}
+						       		
+						       				if ("47"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("红旗", opts); 
+												map.addOverlay(label);
+						       				}
+						       		
+						       				if ("48"==k){
+						       					var opts = {
+													position : point,    // 指定文本标注所在的地理位置
+							 						offset   : new BMap.Size(10, -30)    //设置文本偏移量
+												}
+												var label = new BMap.Label("歙县牌头交管站", opts); 
+												map.addOverlay(label);
+						       				}
+						       		
+						       }	
+							}
+							//两点间隔画线路图
+							function printLines(pointline){
+								for(var i=0;i<pointline.length-1;i++){
+									var polyline = new BMap.Polyline([
+										pointline[i],
+										pointline[i+1]
+									], {strokeColor:"blue", strokeWeight:2, strokeOpacity:0.5});
+									map.addOverlay(polyline);
+								}
+								getBuslist()
+							}
+							
+							var xmlhttp;  
+    						function getBuslist(){  
+        						try{
+        							//创建异步对象  
+          							if (window.ActiveXObject) {//IE
+    									xmlhttp=new ActiveXObject("Microsoft.XMLHTTP");
+        							}else if (window.XMLHttpRequest) {//Mozila...
+  										xmlhttp=  new XMLHttpRequest();
+          							}
+          							//异步对象事件挂钩  
+          							xmlhttp.onreadystatechange = handleStateChange;
+        							//加载服务器-注意URL参数的使用  
+        							var url="BusRefreshAction!getBusList.action?line="+lineCode;
+          							xmlhttp.open("GET",url,true)
+       								//发送请求-无参数
+          							xmlhttp.send(null);  
+        						}catch(e){
+       								alert(e);
+    							}  
+    						}
+    						//返回数据处理
+    						function handleStateChange(){  
+       							if(xmlhttp.readyState==4 && xmlhttp.status==200){  
+          							var data=eval(xmlhttp.responseText);  
+          							for(var i=0;i<data.length;i++){
+          								var jd=data[i].lon;
+          								var wd=data[i].lat;
+          								var sxx=data[i].sxx;
+          								var bus=data[i].busCode;
+          								var point = new BMap.Point(jd,wd);
+										BMap.Convertor.translate(point,0,tranCallback,sxx);
+          							}
+       							}  
+    						} 
+    						var arrayObj=new Array();
+    						function tranCallback(point,sxx){
+    							if (sxx==0){
+    								var myIcon = new BMap.Icon("images/busicon1.png", new BMap.Size(50,50));
+									var marker2 = new BMap.Marker(point,{icon:myIcon});  // 创建标注
+									map.addOverlay(marker2);
+									arrayObj.push(marker2);
+    							}else{
+    								var myIcon = new BMap.Icon("images/busicon2.png", new BMap.Size(50,50));
+									var marker2 = new BMap.Marker(point,{icon:myIcon});  // 创建标注
+									map.addOverlay(marker2);
+									arrayObj.push(marker2);
+    							}
+    						}
+    						function clearBus(){
+    							for(var i=0;i<arrayObj.length;i++) { 
+									map.removeOverlay(arrayObj[i]);  
+								} 
+    							arrayObj=new Array();
+    						}
+    						
+    						
+    						window.setInterval("clearBus()", 10000);
+    						window.setInterval("getBuslist()", 10000);
+						</script>
+				</td>
+			</tr>
+		</table>
+	</div>
+</body>
+  <script type="text/javascript">
+  
+  	function QueryShow(){
+		var line= document.getElementById("queryLines").value;
+			if(line==''){
+				alert('请选择线路');
+				return
+			}
+			window.location.href='BusOnLine!QueryLineStation.action?line='+line+'&type=1'+'&forwardFlag=simplePage';
+		}
+	function QueryBaidu(){
+		var line= document.getElementById("queryLines").value;
+		if(line==''){
+			alert('请选择线路');
+			return
+		}
+		window.location.href='BusOnLine!QueryLineStation.action?line='+line+'&type=2'+'&forwardFlag=simplePage';
+	}
+  
+  </script>
+
+ 
+</html>

@@ -1,0 +1,23 @@
+# Cloudflare Workers 部署配置（个人学习用途，非商用）
+name = "hsbus-api"
+main = "src/index.ts"
+compatibility_date = "2026-10-01"
+
+# 免费套餐即可；不要把任何源站密钥放进 vars（本项目源站无需密钥，
+# 01 的登录密文是对方前端公开常量，仍建议用 secret 覆盖）
+[vars]
+API_VERSION = "0.1.0"
+# 允许跨域的前端来源，多个用逗号分隔；"*" 表示不限制（本地开发默认）
+WEB_ORIGIN = "*"
+# ⚠️ Workers 的 fetch() 生产环境只支持标准端口（http→80 / https→443）。
+# 04(:8048) / 07(:280) / 08(:50006) 依赖非标准端口，在 Workers 上必然失败，
+# 部署到 Workers 时请打开下面这行（或命令行 --var DISABLED_COMPANIES:04,07,08）：
+# DISABLED_COMPANIES = "04,07,08"
+# 要 6 家全通：用 Node 服务器部署（apps/worker/scripts/server.ts，见 set-2.md）。
+# 详细步骤：docs/github-pages-workers.md
+
+[observability]
+enabled = true
+
+# 本地开发：pnpm --filter @hsbus/worker dev（用 node:http 起在 8787）
+# 部署：pnpm --filter @hsbus/worker deploy（需先 wrangler login）

@@ -1,0 +1,397 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta http-equiv="Cache-Control" content="no-transform" />
+    <meta http-equiv="Cache-Control" content="no-siteapp" />
+    <meta content="yes" name="apple-mobile-web-app-capable">
+    <meta name="viewport" content="width=device-width,height=device-height,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+    <meta charset="UTF-8">
+    <title></title>
+    <script type="text/javascript" src="/js/jquery-2.0.3.min.js"></script>
+    <script type="text/javascript" src="/js/jquery.cookie.js"></script>
+    <link href="/css/touchscreen/default.css" media="all" rel="stylesheet" type="text/css" />
+    <link href="/css/font-awesome.min.css" media="all" rel="stylesheet" type="text/css" />
+    <link href="/css/touchscreen/reset.css" media="all" rel="stylesheet" type="text/css" />
+    <link href="/css/touchscreen/styles.css" media="all" rel="stylesheet" type="text/css" />
+    <link href="/css/bootstrap.min.css" media="all" rel="stylesheet" type="text/css" />
+    <link href="/js/jqueryui/jquery-ui.css" media="all" rel="stylesheet" type="text/css" />
+    <script type="text/javascript" src="/js/jqueryui/jquery-ui.js"></script>
+    <link rel="stylesheet" href="/js/loading/css/loading.css" />
+    <script type="text/javascript" src="/js/loading/js/loading.js"></script>
+    <script src="/js/urlhelper.js"></script>
+    
+    <link href="/css/beyond.min.css" media="all" rel="stylesheet" type="text/css" />
+    <link href="/css/touchscreen/menustyle.css" media="all" rel="stylesheet" type="text/css" />
+    <link href="/css/touchscreen/linestyle.css" media="all" rel="stylesheet" type="text/css" />
+    <link href="/css/touchscreen/so.css" media="all" rel="stylesheet" type="text/css" />
+    <script type="text/javascript" src="/js/layer/layer.js"></script>
+    <script type="text/javascript" src="/js/urlhelper.js"></script>
+    <script type="text/javascript" src="/js/touchscreen/touchscreen.js"></script>
+
+</head>
+<body>
+    <div class="rightdiv">
+    <div class="search">
+        <div class="col-sm-5">
+            <input id="lineName" type="text" class="form-control" name="lineName" value="" placeholder="请输入线路,如1" autocomplete="off">
+        </div>
+        <a href="javascript:void(0);" class="btn btn-primary" onclick="SearchData(this)" style="color: #fff;margin-left: 23px;">
+            <i class="fa fa-search"></i>查询
+        </a>
+    </div>
+    <div class="lineDiv">
+        <div id="textHtml"></div>
+        <div id="lineList">
+        </div>
+        <iframe id="lineMap" style="width:100%;height:100%;display:none;" src=""></iframe>
+    </div>
+</div>
+
+
+
+    
+    <script>
+        $(function () {
+            SearchData();
+            GetNotice();
+        })
+        var systemType = getQueryVariable("systemType");
+        var domainId = getQueryVariable("domainId");
+        var factoryType = getQueryVariable("factoryType");
+        var factoryTypeSort = getQueryVariable("factoryTypeSort");
+
+        //查询
+        function SearchData() {
+            var linename = $("#lineName").val();
+            GetLineInfoByLine(linename);
+            $("input[type='text']").click();
+            $("#lineMap").attr("src", "");
+            $("#lineList").show();
+            $("#lineMap").hide();
+
+            // if ("warningText" != '') {
+            //     $("#tipShow").show();
+            // }
+        }
+
+        Date.prototype.format = function (format) {
+            var date = {
+                "M+": this.getMonth() + 1,
+                "d+": this.getDate(),
+                "h+": this.getHours(),
+                "m+": this.getMinutes(),
+                "s+": this.getSeconds(),
+                "q+": Math.floor((this.getMonth() + 3) / 3),
+                "S+": this.getMilliseconds()
+            };
+            if (/(y+)/i.test(format)) {
+                format = format.replace(RegExp.$1, (this.getFullYear() + '').substr(4 - RegExp.$1.length));
+            }
+            for (var k in date) {
+                if (new RegExp("(" + k + ")").test(format)) {
+                    format = format.replace(RegExp.$1, RegExp.$1.length == 1
+                        ? date[k] : ("00" + date[k]).substr(("" + date[k]).length));
+                }
+            }
+            return format;
+        }
+
+        function getTime(date) {
+            var datetime = new Date(date);
+            return datetime.format("hh:mm");
+        }
+
+        var lineListWidth = $("#lineList").width() - 10;
+        //获取线路
+        function GetLineInfoByLine(linename) {
+            $(".rightdiv").loading({ discription: "" });
+            $.ajax({
+                "type": "post",
+                "data": { lineName: linename, domainId: domainId, factoryType: factoryType, factoryTypeSort: factoryTypeSort },
+                "url": "../TouchScreen/GetLineInfoByLine",
+                "success": function (lineList) {
+                    if (lineList.length == 0) {
+                        layer.msg("未查询到线路信息", { icon: 3, time: 3000 });
+                    }
+                    if (systemType == 2 && $(window).width() < 800) {
+                        $("#lineList").html(getLineDivPhone(lineList));
+                    } else {
+                        $("#lineList").html(getLineDivPhone(lineList));
+                    }
+                    removeLoading();
+                }
+            });
+        }
+
+        //获取线路站点 gps
+        function GetLineStaionListGps(lineId, direction) {
+
+            lineId = replaceAll(lineId, '_', '$');
+            var lineStationInfos = {};
+
+            $.ajax({
+                "type": "get",
+                "url": "../TouchScreen/GetLineStationGpsData?lineid=" + lineId + "&direction=" + direction + "&domainId=" + domainId,
+                async: false,
+                "success": function (data) {
+                    lineStationInfos.lineGpsList = data.lineGpsListTemp;
+                    lineStationInfos.lineStationInfos = data.lineStationInfoTemp;
+                }
+            });
+            return lineStationInfos;
+        }
+
+        //获取线路计划时间
+        function GetNextTime(lineId, direction) {
+
+            lineId = replaceAll(lineId, '_', '$');
+            var nextTime = "";
+
+            $.ajax({
+                "type": "get",
+                "url": "../TouchScreen/GetLinePlanInfos?lineid=" + lineId + "&direction=" + direction + "&domainId=" + domainId,
+                async: false,
+                "success": function (data) {
+
+                    nextTime = data.SendTime.substr(0, 5);
+                }
+            });
+            return nextTime;
+        }
+
+        //获取线路列表-web端
+        function getLineDivWeb(lineList) {
+            var lineDiv = "";
+            for (var i = 0; i < lineList.length; i++) {
+                if (lineList[i].StartPoint == null || lineList[i].EndPoint == null) {
+                    continue;
+                }
+                lineDiv += ' <div class="bus-excerpt mb15 lineDetail">'
+                    + '         <div class="excerpt fl">'
+                    + '             <div class="name">'
+                    + lineList[i].AliasName;
+                if ("true" == "true") {
+                    if (lineList[i].Direction == 1) {
+                        lineDiv += '(' + getTime(lineList[i].MainFirstTime) + "-" + getTime(lineList[i].MainLastTime) + ')';
+                    } else {
+                        lineDiv += '(' + getTime(lineList[i].SubFirstTime) + "-" + getTime(lineList[i].SubLastTime) + ')';
+                    }
+                }
+                lineDiv += '  </div>'
+                lineDiv += '  <div class="trip">' + lineList[i].StartPoint + '→' + lineList[i].EndPoint + '</div>';
+                lineDiv += '            </div>'
+                    + '             <div class="other fr">'
+                    //+ '                   <div class="total " onclick="showMapLine(\'' + lineList[i].LineId + '\',' + lineList[i].Direction + ')" >'
+                    //+ '                      地图显示'
+                    //+ '                   </div>'
+                    + '                   <div class="total " onclick="showDetail(\'' + replaceAll(lineList[i].LineId, '$', '_') + '\',' + lineList[i].Direction + ')" >'
+                    + '                      查看详情'
+                    + '                   </div>'
+                    + '             </div>'
+                    + '        </div>'
+                    + '    <div class="bus-lzlist mb15 stationList" style="display:none;" data_lineId="' + replaceAll(lineList[i].LineId, '$', '_') + '" data_direction="' + lineList[i].Direction + '" id=' + replaceAll(lineList[i].LineId, '$', '_') + '_' + lineList[i].Direction + ' >'
+                    + '          <ol>';
+
+                lineDiv += '         </ol>'
+                    + '    </div>';
+            }
+            return lineDiv;
+        }
+
+        //获取线路列表-手机端
+        function getLineDivPhone(lineList) {
+            var lineDiv = "";
+            for (var i = 0; i < lineList.length; i++) {
+                if (lineList[i].StartPoint == null || lineList[i].EndPoint == null) {
+                    continue;
+                }
+                lineDiv += ' <div class="bus-excerpt mb15 lineDetail" onclick="showDetail(\'' + replaceAll(lineList[i].LineId, '$', '_') + '\',' + lineList[i].Direction + ')">'
+                    + '         <div class="excerpt fl">'
+
+                if (lineList[i].AliasName.length >= 6) {
+                    lineDiv += '<div class="name" style="font-size:14px;">';
+                } else {
+                    lineDiv += '<div class="name">';
+                }
+                lineDiv += lineList[i].AliasName;
+                if ("true" == "true") {
+                    if (lineList[i].Direction == 1) {
+                        lineDiv += '(' + getTime(lineList[i].MainFirstTime) + "-" + getTime(lineList[i].MainLastTime) + ')';
+                    } else {
+                        lineDiv += '(' + getTime(lineList[i].SubFirstTime) + "-" + getTime(lineList[i].SubLastTime) + ')';
+                    }
+                }
+                lineDiv += '             </div>'
+                var stationName = lineList[i].StartPoint + '→' + lineList[i].EndPoint;
+                if (stationName.length >= 15) {
+                    lineDiv += '              <div class="trip" style="font-size:12px;">'
+                } else {
+                    lineDiv += '              <div class="trip">'
+                }
+
+
+                lineDiv += stationName + '</div>';
+
+                lineDiv += '              <div class="trip" style="display:none;" id=' + replaceAll(lineList[i].LineId, '$', '_') + '_' + lineList[i].Direction + 'time' + ' >下趟始发时间：</div>'
+                lineDiv += '            </div>';
+
+
+                lineDiv += '             <div class="other fr" >'
+                    //+ '                   <div class="total " onclick="showMapLine(\'' + lineList[i].LineId + '\',' + lineList[i].Direction + ')" >'
+                    //+ '                      地图显示'
+                    //+ '                   </div>'
+                    + '                   <div id=' + replaceAll(lineList[i].LineId, '$', '_') + '_' + lineList[i].Direction + 'db' + ' class="detailButton "  >'
+                    + '                      查看详情'
+                    + '                   </div>'
+                    + '             </div>'
+                    + '        </div>'
+                    + '    <div class="plan-list2"  style="display:none;"  data_lineId="' + replaceAll(lineList[i].LineId, '$', '_') + '" data_direction="' + lineList[i].Direction + '"  id=' + replaceAll(lineList[i].LineId, '$', '_') + '_' + lineList[i].Direction + ' >'
+                    + '         ';
+
+                lineDiv += '         </ol>'
+                    + '    </div>';
+            }
+            return lineDiv;
+        }
+
+        //显示地图
+        function showMapLine(lineId, direction) {
+            var url = "../../Interact/touchscreen/mapindex?lineId=" + lineId + "&direction=" + direction;
+            $("#lineMap").attr("src", url).show();
+            $("#lineList").hide();
+        }
+
+        //显示隐藏站点
+        function showDetail(lineId, direction) {
+            lineId = replaceAll(lineId, '$', '_');
+            if (!$("#" + lineId + '_' + direction).is(":visible")) {
+
+                if ("false" == "true") {
+                    $("#" + lineId + '_' + direction + "db").css("height", "93px");
+                    $("#" + lineId + '_' + direction + "time").show();
+                    updateNextTime(lineId, direction);
+                }
+
+                updateStationGps(lineId, direction);
+            } else {
+                $("#" + lineId + '_' + direction).hide();
+
+                $("#" + lineId + '_' + direction + "db").css("height", "68px");
+                $("#" + lineId + '_' + direction + "time").hide();
+            }
+        }
+
+        //刷新车辆站点
+        function updateStationGps(lineId, direction) {
+            var lineStationInfoGps = GetLineStaionListGps(lineId, direction);
+
+            if (systemType == 2 && $(window).width() < 800) {
+                $("#" + lineId + '_' + direction).html(getPhoneStationList(lineStationInfoGps)).show();
+            } else {
+                $("#" + lineId + '_' + direction).html(getPhoneStationList(lineStationInfoGps)).show();
+            }
+        }
+
+        //刷新下趟时间
+        function updateNextTime(lineId, direction) {
+            var nextTime = GetNextTime(lineId, direction);
+            // var timeHtml = '<div class="trip" style="display:none;" id=' + replaceAll(lineList[i].LineId, '$', '_') + '_' + lineList[i].Direction + 'time' + ' >下趟时间：17:00</div>'
+
+            $("#" + lineId + '_' + direction + "time").html("下趟始发时间：" + nextTime);
+        }
+
+        //定时刷新
+        setInterval(function () {
+            $("#lineList .stationList,.plan-list2").each(function () {
+                if ($(this).is(":visible")) {
+                    var lineId = $(this).attr("data_lineId");
+                    var direction = $(this).attr("data_direction");
+
+                    if ("false" == "true") {
+                        updateNextTime(lineId, direction);
+                    }
+                    updateStationGps(lineId, direction);
+                }
+            })
+        }, 4000);
+
+        //获取站点html web
+        function getWebStationList(lineStationInfoGps) {
+            lineStationInfos = lineStationInfoGps.lineStationInfos;
+            lineGpsList = lineStationInfoGps.lineGpsList;
+            var stationList = " <ol>";
+            for (var j = 0; j < lineStationInfos.length; j++) {
+                var width = lineListWidth / lineStationInfos.length;
+                if (j == lineStationInfos.length - 1) {
+                    width = 23;
+                }
+
+                var busDiv = "";
+                if (lineGpsList.length > 0) {
+                    for (var k = 0; k < lineGpsList.length; k++) {
+                        if (lineGpsList[k].CurrentStationId == lineStationInfos[j].StationId && lineGpsList[k].IsOperate == true) {
+                            busDiv = "<div class='busIcon'></div>";
+                        }
+                    }
+                }
+
+                stationList += '  <li style="width:' + width + 'px;"><a style="margin: 0 auto;max-height: 170px;width:22px;margin-left: 0">' + lineStationInfos[j].StationName + '</a>' + busDiv + '</li>'
+            }
+            stationList += ' </ol> ';
+            return stationList;
+        }
+
+        //获取站点 phone
+        function getPhoneStationList(lineStationInfoGps) {
+            lineStationInfos = lineStationInfoGps.lineStationInfos;
+            lineGpsList = lineStationInfoGps.lineGpsList;
+            var stationList = " <ol>";
+            for (var j = 0; j < lineStationInfos.length; j++) {
+                var busDiv = "";
+                if (lineGpsList.length > 0) {
+                    for (var k = 0; k < lineGpsList.length; k++) {
+                        if (lineGpsList[k].CurrentStationId == lineStationInfos[j].StationId && lineGpsList[k].IsOperate == true) {
+                            if ("false" == "true") {
+                                busDiv = "<div class='busIcon'></div><div class='busName'>" + (lineGpsList[k].VehicleLicence == null ? "" : lineGpsList[k].VehicleLicence) + "</div>";
+                            } else {
+                                busDiv = "<div class='busIcon'></div>";
+                            }
+
+                            if ("true" == "true") {
+                                busDiv = "<div style='float:right;color:#35bd4b;'>" + lineGpsList[k].CurrentStationVehicleCount + "辆车即将到站</div>";
+                            }
+                        }
+                    }
+                }
+                var iconClass = "iconfont iconbus1";
+                if (j == 0) {
+                    iconClass = "iconfont iconstart";
+                }
+                if (j == lineStationInfos.length - 1) {
+                    iconClass = "iconfont iconend";
+                }
+                stationList += '  <li class="site"><i class="' + iconClass + '"></i><a style="margin: 0 auto;max-height: 170px;width:22px;margin-left: 0">' + lineStationInfos[j].StationName + '</a>' + busDiv + '</li>'
+            }
+            stationList += ' </ol> ';
+            return stationList;
+        }
+        function replaceAll(a, s1, s2) {
+            return a.replace(s1, s2).replace(s1, s2).replace(s1, s2);
+        }
+
+         function GetNotice() {
+            $.ajax({
+                "type": "get",
+                "url": "../TouchScreen/getNotice?",
+                async: false,
+                "success": function (data) {
+                     $("#textHtml").html(data);
+                }
+            });
+        }
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,1296 @@
+
+
+<html>
+	<head>
+		<base href="http://114.98.232.234:8048/LineServer/">
+		<title>实时车辆运行图</title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="pragma" content="no-cache">
+		<meta http-equiv="cache-control" content="no-cache">
+		<meta http-equiv="expires" content="0">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge"> 
+		<meta name='viewport' content='width=device-width, minimum-scale=1.0, maximum-scale=2.0'/>
+		<script type="text/javascript" charset="utf-8" src="js/jquery-1.7.1.js"> </script>
+		<script type="text/javascript">  
+			//setInterval(function(){alert();getAllBusPosition();},3000);
+			var upSize =48;
+			var downSize =48;
+			var maxSize =48;
+			var lineCode=6001;
+			var table_width =100;
+			
+			function Map()
+			{
+				this.container = new Object();
+			}
+
+
+			Map.prototype.put = function(key, value)
+			{
+				this.container[key] = value;
+			}
+
+
+			Map.prototype.get = function(key)
+			{
+				return this.container[key];
+			}
+
+
+			Map.prototype.keySet = function()
+			{
+				var keyset = new Array();
+				var count = 0;
+				for (var key in this.container) {
+				// 跳过object的extend函数
+				if (key == 'extend') {
+				continue;
+				}
+				keyset[count] = key;
+				count++;
+				}
+				return keyset;
+			}
+
+			Map.prototype.size = function() 
+			{
+				var count = 0;
+				for (var key in this.container) 
+				{
+				// 跳过object的extend函数
+				if (key == 'extend'){
+				continue;
+				}
+				count++;
+				}
+				return count;
+			}
+
+			Map.prototype.remove = function(key) 
+			{
+				delete this.container[key];
+			}
+
+			Map.prototype.toString = function()
+			{
+				var str = "";
+				for (var i = 0, keys = this.keySet(), len = keys.length; i < len; i++) {
+				str = str + keys[i] + "=" + this.container[keys[i]] + ";\n";
+				}
+				return str;
+			}
+	
+	var busMap =new window.parent.frames.Map();
+	
+       function backToLinePage(){
+           history.go(-1);
+       }
+      
+      function createAjax(){ 
+					if(typeof XMLHttpRequest!='undefined') 
+					{return new XMLHttpRequest();} 
+					else if(typeof ActiveXObject!='undefined') 
+					{var version=['Microsoft.XMLHTTP','MSXML2.XMLHttp.6.0','MSXML2.XMLHttp.3.0','MSXML2.XMLHttp']; 
+					       for(var i=0;i<version.length;i++){
+					 try{return new ActiveXObject(version[i]);
+					 }catch(e){}
+					 }
+					 }else{
+					 throw new Error('浏览器不支持Ajax');  }  };
+       function getAllBusPosition(){
+                      getBusPosition('bus_stop_xx',0);  
+					  getBusPosition('bus_stop_sx',1);
+					   };
+	   function getBusPosition(stop_id,direct){ 
+				//	   table_width=document.getElementById('xx_table').offsetWidth;
+				 table_width =document.getElementById(stop_id).offsetHeight;
+				  
+					 var line_code=document.getElementById('line_id').value;
+					 var station_num=0;
+					 station_num=direct==0?document.getElementById('down_num').value:document.getElementById('up_num').value;
+					 if(station_num==0)
+					 return;
+					 var ajax=createAjax();
+					 var url ='/LineServer/WeiXin!getBusPosition.action?width='+table_width+'&lineCode='+6001+'&direct='+direct+'&num='+station_num+'&maxSize='+48;
+					 ajax.open('get',url,false);
+					
+					// alert(table_width+','+line_code+','+station_num);+
+					ajax.send();  if(ajax.status==200){
+					 var posstr=ajax.responseText; 
+					if(posstr=='400'||posstr=='') { 
+							return 
+							}
+					 var pos=eval(posstr);
+					 var tdbus=document.getElementById(stop_id);
+					 tdbus.innerHTML='';
+					var busCode='';
+					 for(var i=0;i<pos.length;i++){
+					  var busCD =pos[i].split(','); 
+					 if(busCD.length==2){
+					 busCode =busCD[1];
+					 
+					  var busObj =busMap.get(busCode);
+					 
+					   if(busObj!=undefined){ 
+				//	"alert(1);"
+					             if(busObj[0]!=busCD[0]){ //换站点了
+							           busObj[0]=busCD[0]; 
+							           busObj[1]=1;}else{ 
+							           busObj[1]=busObj[1]<parseInt(0.75*table_width/maxSize)?busObj[1]+1:busObj[1]; } 
+	                     }else{ 
+							  busObj =new Array(); 
+							  busObj[0]=busCD[0]; //站点序号
+							  busObj[1]=1; //计数器
+							 
+							  } 
+							  busMap.put(busCode,busObj);
+							//  "alert(busMap.get(busCode));" 
+					 createBus(busCD[0],busCD[1],stop_id,direct);} 
+							else{
+					 createBus(busCD[0],'',stop_id,direct);}}
+
+					 }else{  alert(ajax.statusText);  }}
+			function createBus(pos,buscode,stop_id,direct){
+			        var top =document.getElementById('xx_table').offsetTop;
+					 var createDiv=document.createElement('div');
+					 createDiv.style.position='absolute';
+					var param=direct==0?1:(-1);
+					var tdId =direct==0?'down':'up';
+					 var tdWidth =parseInt(table_width/maxSize);//做了修改
+					//获取位置
+					var posi =top+tdWidth*pos-tdWidth*0.5;
+					posi=posi+ param*busMap.get(buscode)[1];
+			//	 alert(table_width+','+tdWidth+','+posi+','+pos+" top:"+top);
+					 createDiv.style.top=posi+'px';//做了修改
+						createDiv.style.left=(document.getElementById(stop_id).offsetLeft+2)+'px'; 
+					 if(direct==0){
+						//createDiv.innerHTML="<img alt='' src='images/bus_down.png' class='bus'/><font color='#EE0000'>&nbsp;"+ buscode+ "</font>";
+						//20170222 GPX 去除车号的显示
+						//createDiv.innerHTML="<img alt='' src='images/bus_down.png' class='bus'/>";
+						//20170324 GPX 增加参数控制车号是否显示
+						var innerHTML = "<img alt='' src='images/bus_down.png' class='bus'/>";
+						
+							innerHTML = innerHTML + "<font color='#EE0000'>&nbsp;"+ buscode+ "</font>";
+						
+						createDiv.innerHTML = innerHTML;
+			//		+ createDiv.innerHTML=\<img alt='' src='images/bus_right.png' class='bus'><br> \   ;
+					 }else{
+						//createDiv.innerHTML="<img alt='' src='images/bus_up.png' class='bus'/><font color='#EE0000'>&nbsp;"+ buscode+"</font>";
+						//20170222 GPX 去除车号的显示
+						//createDiv.innerHTML="<img alt='' src='images/bus_up.png' class='bus'/>";
+						
+						var innerHTML = "<img alt='' src='images/bus_up.png' class='bus'/>";
+						
+							innerHTML = innerHTML + "<font color='#EE0000'>&nbsp;"+ buscode+"</font>";
+						
+						createDiv.innerHTML = innerHTML;
+				//		createDiv.style.right=(document.getElementById(stop_id).offsetRight-5)+'px';
+					//		+ createDiv.innerHTML=\<img alt='' src='images/bus_left.png' class='bus'><br>\   ;	
+					 }  
+					 var tdbus=document.getElementById(stop_id); //修改
+					// //tdbus.innerHTML=''; 
+					tdbus.appendChild(createDiv);
+					};
+		//显示百度地图
+		function showMap()
+		{
+			window.location.href = '/LineServer/BusOnLine!forwardTo.action?forwardFlag=realtimeBus&lineCode=6001';   
+		}
+	//获取 最近一班 起点发车时间
+	    function getLineTime(){
+	         var ajax=createAjax();
+			 var url ='/LineServer/WeiXin!getLineTime.action?lineCode=6001';
+			  ajax.open('get',url,false);
+					
+					// alert(table_width+','+line_code+','+station_num);+
+			  ajax.send(); 
+			 if(ajax.status==200){
+				 var pos=ajax.responseText; 
+					if(pos=='') { 
+							return 
+							}
+			var timeArr =pos.split(',');
+			document.getElementById('downNext').innerHTML ='即将发车'+timeArr[0];
+		    document.getElementById('upNext').innerHTML ='即将发车'+timeArr[1];
+			}	  
+	    }
+	    function getStationTime(sxx,stationNo){
+			//跨域（可跨所有域名）
+			 $.getJSON("http://114.98.232.234:50004/SumComeTimeA?callback=?",{'xl':'6001','sxx':sxx,'zd':stationNo},function(json){ 
+			 	if (json.Bus=='') {
+			 		alert("未获取到时间");
+			 	} else {
+				 	alert(json.Bus+"预计到达时间"+json.Time);
+			 	}
+			 });  
+	    }
+		</script>
+		<style type='text/css'>
+			.station {
+				text-align: center;
+				font-size: 10px;
+				word-break: keep-all;
+				white-space:nowrap
+			}
+			.station_line{
+				background-color: green;
+			}
+
+			.bus{
+				height: 20px;
+				width: 20px;
+			} 
+			
+			#lineInfo li {
+				list-style-type: none;
+				position: absolute;
+				left: 70px;
+				
+			}		
+		div.menu ul
+{
+    list-style:none; /* 去掉ul前面的符号 */
+    margin: 0px; /* 与外界元素的距离为0 */
+    padding: 0px; /* 与内部元素的距离为0 */
+    width: auto; /* 宽度根据元素内容调整 */
+}
+/* 所有class为menu的div中的ul中的li样式 */
+       div.menu ul li
+{
+               list-style-type: none;
+				margin-left: 25px;
+				margin-right: 90px;
+                float:left; /* 向左漂移，将竖排变为横排 */
+}			
+
+
+
+body{
+	background:#99CCFF;
+}
+
+tr{
+
+border:0px;}
+
+
+		</style>
+	</head>
+  
+	<body>
+		<center>
+			<!--<font size='6'>6001路</font>
+			<input type="button" value="显示地图" onclick="showMap()"> -->
+		</center>
+		<div id="lineInfo" >
+			<ul id="u1">
+				<li>下行首末班时间 08:05---17:40</li></br>
+				<li>上行首末班时间 06:20---15:35</li>
+			</ul>
+		</div>
+		
+		<table width="100%" height="10%" style='table-layout: fixed; border-collapse: collapse; border-width: 1px' border="0" >
+		 <tr>
+					<td width="20%" height='30px' valign='middle' align='center'
+						colspan=24>
+						下行
+					</td>
+					<td id="downNext"  align="left">即将发车</td>
+					<td width="20%" height='30px' valign='middle' align='center'
+						colspan=24>
+						上行
+					</td> 
+                    <td id="upNext" align="left">即将发车</td>
+				</tr>
+		</table>
+		<table align='center'   width='90%'  border="1"   frame=void 
+			style='table-layout: fixed; border-collapse: collapse; border-width: 1px;bordercolor:red;'
+			id='xx_table'>
+			<tbody>
+				
+				<tr>
+				
+				<td class='station' colspan=1 align='right' valign='middle' width='25%'
+					     	height='40px' onclick="getStationTime('0','1')">
+						黄山市客运总站
+					</td>
+					<td width='20px'></td>
+						
+					<td width='10px' rowspan=48 
+						style="background: -webkit-linear-gradient(#E3DBF5,#E3DBF5); 
+    background: -o-linear-gradient(#E3DBF5,#E3DBF5); 
+    background: -moz-linear-gradient(#E3DBF5,#E3DBF5); 
+    background: linear-gradient(#E3DBF5,#E3DBF5); "
+						id='bus_stop_xx' align='right'>  
+					</td>
+					
+					<!-- 分隔空白 -->
+					<td colspan=1></td>
+					<td class='station' colspan=1 align='left' width='25%' valign='middle'
+						  height='40px' onclick="getStationTime('1','1')">
+						黄山市客运总站
+					</td>
+					<td width='20px'></td>
+					
+					<td width='10px' rowspan=48 style="background: -webkit-linear-gradient(#E3DBF5, #E3DBF5,#E3DBF5, #E3DBF5,#E3DBF5, #E3DBF5); 
+    background: -o-linear-gradient(#E3DBF5, #E3DBF5,#E3DBF5, #E3DBF5,#E3DBF5, #E3DBF5); 
+    background: -moz-linear-gradient(#E3DBF5, #E3DBF5,#E3DBF5, #E3DBF5,#E3DBF5, #E3DBF5); 
+    background: linear-gradient(#E3DBF5, #E3DBF5,#E3DBF5, #E3DBF5,#E3DBF5, #E3DBF5); "
+						id='bus_stop_sx' align='left'></td>
+					
+					
+					<td colspan=1></td>
+				</tr>
+				
+				<tr>
+				
+				<td class='station' colspan=1 align='right' valign='middle' width='25%'
+					     	height='40px' onclick="getStationTime('0','2')">
+						资口亭
+					</td>
+					<td width='20px'></td>
+						
+					<!-- 分隔空白 -->
+					<td colspan=1></td>
+					<td class='station' colspan=1 align='left' width='25%' valign='middle'
+						  height='40px' onclick="getStationTime('1','2')">
+						资口亭
+					</td>
+					<td width='20px'></td>
+					
+					
+					<td colspan=1></td>
+				</tr>
+				
+				<tr>
+				
+				<td class='station' colspan=1 align='right' valign='middle' width='25%'
+					     	height='40px' onclick="getStationTime('0','3')">
+						市政处
+					</td>
+					<td width='20px'></td>
+						
+					<!-- 分隔空白 -->
+					<td colspan=1></td>
+					<td class='station' colspan=1 align='left' width='25%' valign='middle'
+						  height='40px' onclick="getStationTime('1','3')">
+						市政处
+					</td>
+					<td width='20px'></td>
+					
+					
+					<td colspan=1></td>
+				</tr>
+				
+				<tr>
+				
+				<td class='station' colspan=1 align='right' valign='middle' width='25%'
+					     	height='40px' onclick="getStationTime('0','4')">
+						火车站
+					</td>
+					<td width='20px'></td>
+						
+					<!-- 分隔空白 -->
+					<td colspan=1></td>
+					<td class='station' colspan=1 align='left' width='25%' valign='middle'
+						  height='40px' onclick="getStationTime('1','4')">
+						火车站
+					</td>
+					<td width='20px'></td>
+					
+					
+					<td colspan=1></td>
+				</tr>
+				
+				<tr>
+				
+				<td class='station' colspan=1 align='right' valign='middle' width='25%'
+					     	height='40px' onclick="getStationTime('0','5')">
+						中石化环北站
+					</td>
+					<td width='20px'></td>
+						
+					<!-- 分隔空白 -->
+					<td colspan=1></td>
+					<td class='station' colspan=1 align='left' width='25%' valign='middle'
+						  height='40px' onclick="getStationTime('1','5')">
+						中石化环北站
+					</td>
+					<td width='20px'></td>
+					
+					
+					<td colspan=1></td>
+				</tr>
+				
+				<tr>
+				
+				<td class='station' colspan=1 align='right' valign='middle' width='25%'
+					     	height='40px' onclick="getStationTime('0','6')">
+						屯光转盘
+					</td>
+					<td width='20px'></td>
+						
+					<!-- 分隔空白 -->
+					<td colspan=1></td>
+					<td class='station' colspan=1 align='left' width='25%' valign='middle'
+						  height='40px' onclick="getStationTime('1','6')">
+						屯光转盘
+					</td>
+					<td width='20px'></td>
+					
+					
+					<td colspan=1></td>
+				</tr>
+				
+				<tr>
+				
+				<td class='station' colspan=1 align='right' valign='middle' width='25%'
+					     	height='40px' onclick="getStationTime('0','7')">
+						绿地滨江一号
+					</td>
+					<td width='20px'></td>
+						
+					<!-- 分隔空白 -->
+					<td colspan=1></td>
+					<td class='station' colspan=1 align='left' width='25%' valign='middle'
+						  height='40px' onclick="getStationTime('1','7')">
+						绿地滨江一号
+					</td>
+					<td width='20px'></td>
+					
+					
+					<td colspan=1></td>
+				</tr>
+				
+				<tr>
+				
+				<td class='station' colspan=1 align='right' valign='middle' width='25%'
+					     	height='40px' onclick="getStationTime('0','8')">
+						金太阳市场
+					</td>
+					<td width='20px'></td>
+						
+					<!-- 分隔空白 -->
+					<td colspan=1></td>
+					<td class='station' colspan=1 align='left' width='25%' valign='middle'
+						  height='40px' onclick="getStationTime('1','8')">
+						金太阳市场
+					</td>
+					<td width='20px'></td>
+					
+					
+					<td colspan=1></td>
+				</tr>
+				
+				<tr>
+				
+				<td class='station' colspan=1 align='right' valign='middle' width='25%'
+					     	height='40px' onclick="getStationTime('0','9')">
+						市人力资源市场
+					</td>
+					<td width='20px'></td>
+						
+					<!-- 分隔空白 -->
+					<td colspan=1></td>
+					<td class='station' colspan=1 align='left' width='25%' valign='middle'
+						  height='40px' onclick="getStationTime('1','9')">
+						市人力资源市场
+					</td>
+					<td width='20px'></td>
+					
+					
+					<td colspan=1></td>
+				</tr>
+				
+				<tr>
+				
+				<td class='station' colspan=1 align='right' valign='middle' width='25%'
+					     	height='40px' onclick="getStationTime('0','10')">
+						下草市
+					</td>
+					<td width='20px'></td>
+						
+					<!-- 分隔空白 -->
+					<td colspan=1></td>
+					<td class='station' colspan=1 align='left' width='25%' valign='middle'
+						  height='40px' onclick="getStationTime('1','10')">
+						下草市
+					</td>
+					<td width='20px'></td>
+					
+					
+					<td colspan=1></td>
+				</tr>
+				
+				<tr>
+				
+				<td class='station' colspan=1 align='right' valign='middle' width='25%'
+					     	height='40px' onclick="getStationTime('0','11')">
+						篁墩
+					</td>
+					<td width='20px'></td>
+						
+					<!-- 分隔空白 -->
+					<td colspan=1></td>
+					<td class='station' colspan=1 align='left' width='25%' valign='middle'
+						  height='40px' onclick="getStationTime('1','11')">
+						篁墩
+					</td>
+					<td width='20px'></td>
+					
+					
+					<td colspan=1></td>
+				</tr>
+				
+				<tr>
+				
+				<td class='station' colspan=1 align='right' valign='middle' width='25%'
+					     	height='40px' onclick="getStationTime('0','12')">
+						小练坞
+					</td>
+					<td width='20px'></td>
+						
+					<!-- 分隔空白 -->
+					<td colspan=1></td>
+					<td class='station' colspan=1 align='left' width='25%' valign='middle'
+						  height='40px' onclick="getStationTime('1','12')">
+						小练坞
+					</td>
+					<td width='20px'></td>
+					
+					
+					<td colspan=1></td>
+				</tr>
+				
+				<tr>
+				
+				<td class='station' colspan=1 align='right' valign='middle' width='25%'
+					     	height='40px' onclick="getStationTime('0','13')">
+						罗田
+					</td>
+					<td width='20px'></td>
+						
+					<!-- 分隔空白 -->
+					<td colspan=1></td>
+					<td class='station' colspan=1 align='left' width='25%' valign='middle'
+						  height='40px' onclick="getStationTime('1','13')">
+						罗田
+					</td>
+					<td width='20px'></td>
+					
+					
+					<td colspan=1></td>
+				</tr>
+				
+				<tr>
+				
+				<td class='station' colspan=1 align='right' valign='middle' width='25%'
+					     	height='40px' onclick="getStationTime('0','14')">
+						新华联丽景酒店
+					</td>
+					<td width='20px'></td>
+						
+					<!-- 分隔空白 -->
+					<td colspan=1></td>
+					<td class='station' colspan=1 align='left' width='25%' valign='middle'
+						  height='40px' onclick="getStationTime('1','14')">
+						新华联丽景酒店
+					</td>
+					<td width='20px'></td>
+					
+					
+					<td colspan=1></td>
+				</tr>
+				
+				<tr>
+				
+				<td class='station' colspan=1 align='right' valign='middle' width='25%'
+					     	height='40px' onclick="getStationTime('0','15')">
+						新安华庭
+					</td>
+					<td width='20px'></td>
+						
+					<!-- 分隔空白 -->
+					<td colspan=1></td>
+					<td class='station' colspan=1 align='left' width='25%' valign='middle'
+						  height='40px' onclick="getStationTime('1','15')">
+						新安华庭
+					</td>
+					<td width='20px'></td>
+					
+					
+					<td colspan=1></td>
+				</tr>
+				
+				<tr>
+				
+				<td class='station' colspan=1 align='right' valign='middle' width='25%'
+					     	height='40px' onclick="getStationTime('0','16')">
+						徽州区交警大队
+					</td>
+					<td width='20px'></td>
+						
+					<!-- 分隔空白 -->
+					<td colspan=1></td>
+					<td class='station' colspan=1 align='left' width='25%' valign='middle'
+						  height='40px' onclick="getStationTime('1','16')">
+						徽州区交警大队
+					</td>
+					<td width='20px'></td>
+					
+					
+					<td colspan=1></td>
+				</tr>
+				
+				<tr>
+				
+				<td class='station' colspan=1 align='right' valign='middle' width='25%'
+					     	height='40px' onclick="getStationTime('0','17')">
+						徽州区工行
+					</td>
+					<td width='20px'></td>
+						
+					<!-- 分隔空白 -->
+					<td colspan=1></td>
+					<td class='station' colspan=1 align='left' width='25%' valign='middle'
+						  height='40px' onclick="getStationTime('1','17')">
+						徽州区工行
+					</td>
+					<td width='20px'></td>
+					
+					
+					<td colspan=1></td>
+				</tr>
+				
+				<tr>
+				
+				<td class='station' colspan=1 align='right' valign='middle' width='25%'
+					     	height='40px' onclick="getStationTime('0','18')">
+						徽州区农行
+					</td>
+					<td width='20px'></td>
+						
+					<!-- 分隔空白 -->
+					<td colspan=1></td>
+					<td class='station' colspan=1 align='left' width='25%' valign='middle'
+						  height='40px' onclick="getStationTime('1','18')">
+						徽州区农行
+					</td>
+					<td width='20px'></td>
+					
+					
+					<td colspan=1></td>
+				</tr>
+				
+				<tr>
+				
+				<td class='station' colspan=1 align='right' valign='middle' width='25%'
+					     	height='40px' onclick="getStationTime('0','19')">
+						岩寺汽车站
+					</td>
+					<td width='20px'></td>
+						
+					<!-- 分隔空白 -->
+					<td colspan=1></td>
+					<td class='station' colspan=1 align='left' width='25%' valign='middle'
+						  height='40px' onclick="getStationTime('1','19')">
+						岩寺汽车站
+					</td>
+					<td width='20px'></td>
+					
+					
+					<td colspan=1></td>
+				</tr>
+				
+				<tr>
+				
+				<td class='station' colspan=1 align='right' valign='middle' width='25%'
+					     	height='40px' onclick="getStationTime('0','20')">
+						永佳科技园
+					</td>
+					<td width='20px'></td>
+						
+					<!-- 分隔空白 -->
+					<td colspan=1></td>
+					<td class='station' colspan=1 align='left' width='25%' valign='middle'
+						  height='40px' onclick="getStationTime('1','20')">
+						永佳科技园
+					</td>
+					<td width='20px'></td>
+					
+					
+					<td colspan=1></td>
+				</tr>
+				
+				<tr>
+				
+				<td class='station' colspan=1 align='right' valign='middle' width='25%'
+					     	height='40px' onclick="getStationTime('0','21')">
+						芭蕉坦
+					</td>
+					<td width='20px'></td>
+						
+					<!-- 分隔空白 -->
+					<td colspan=1></td>
+					<td class='station' colspan=1 align='left' width='25%' valign='middle'
+						  height='40px' onclick="getStationTime('1','21')">
+						芭蕉坦
+					</td>
+					<td width='20px'></td>
+					
+					
+					<td colspan=1></td>
+				</tr>
+				
+				<tr>
+				
+				<td class='station' colspan=1 align='right' valign='middle' width='25%'
+					     	height='40px' onclick="getStationTime('0','22')">
+						瑶村
+					</td>
+					<td width='20px'></td>
+						
+					<!-- 分隔空白 -->
+					<td colspan=1></td>
+					<td class='station' colspan=1 align='left' width='25%' valign='middle'
+						  height='40px' onclick="getStationTime('1','22')">
+						瑶村
+					</td>
+					<td width='20px'></td>
+					
+					
+					<td colspan=1></td>
+				</tr>
+				
+				<tr>
+				
+				<td class='station' colspan=1 align='right' valign='middle' width='25%'
+					     	height='40px' onclick="getStationTime('0','23')">
+						里光山
+					</td>
+					<td width='20px'></td>
+						
+					<!-- 分隔空白 -->
+					<td colspan=1></td>
+					<td class='station' colspan=1 align='left' width='25%' valign='middle'
+						  height='40px' onclick="getStationTime('1','23')">
+						里光山
+					</td>
+					<td width='20px'></td>
+					
+					
+					<td colspan=1></td>
+				</tr>
+				
+				<tr>
+				
+				<td class='station' colspan=1 align='right' valign='middle' width='25%'
+					     	height='40px' onclick="getStationTime('0','24')">
+						红门里
+					</td>
+					<td width='20px'></td>
+						
+					<!-- 分隔空白 -->
+					<td colspan=1></td>
+					<td class='station' colspan=1 align='left' width='25%' valign='middle'
+						  height='40px' onclick="getStationTime('1','24')">
+						红门里
+					</td>
+					<td width='20px'></td>
+					
+					
+					<td colspan=1></td>
+				</tr>
+				
+				<tr>
+				
+				<td class='station' colspan=1 align='right' valign='middle' width='25%'
+					     	height='40px' onclick="getStationTime('0','25')">
+						歙采缤纷产业园
+					</td>
+					<td width='20px'></td>
+						
+					<!-- 分隔空白 -->
+					<td colspan=1></td>
+					<td class='station' colspan=1 align='left' width='25%' valign='middle'
+						  height='40px' onclick="getStationTime('1','25')">
+						歙采缤纷产业园
+					</td>
+					<td width='20px'></td>
+					
+					
+					<td colspan=1></td>
+				</tr>
+				
+				<tr>
+				
+				<td class='station' colspan=1 align='right' valign='middle' width='25%'
+					     	height='40px' onclick="getStationTime('0','26')">
+						歙县公路客运站
+					</td>
+					<td width='20px'></td>
+						
+					<!-- 分隔空白 -->
+					<td colspan=1></td>
+					<td class='station' colspan=1 align='left' width='25%' valign='middle'
+						  height='40px' onclick="getStationTime('1','26')">
+						歙县公路客运站
+					</td>
+					<td width='20px'></td>
+					
+					
+					<td colspan=1></td>
+				</tr>
+				
+				<tr>
+				
+				<td class='station' colspan=1 align='right' valign='middle' width='25%'
+					     	height='40px' onclick="getStationTime('0','27')">
+						歙县交通运输局
+					</td>
+					<td width='20px'></td>
+						
+					<!-- 分隔空白 -->
+					<td colspan=1></td>
+					<td class='station' colspan=1 align='left' width='25%' valign='middle'
+						  height='40px' onclick="getStationTime('1','27')">
+						歙县交通运输局
+					</td>
+					<td width='20px'></td>
+					
+					
+					<td colspan=1></td>
+				</tr>
+				
+				<tr>
+				
+				<td class='station' colspan=1 align='right' valign='middle' width='25%'
+					     	height='40px' onclick="getStationTime('0','28')">
+						艺术品市场
+					</td>
+					<td width='20px'></td>
+						
+					<!-- 分隔空白 -->
+					<td colspan=1></td>
+					<td class='station' colspan=1 align='left' width='25%' valign='middle'
+						  height='40px' onclick="getStationTime('1','28')">
+						艺术品市场
+					</td>
+					<td width='20px'></td>
+					
+					
+					<td colspan=1></td>
+				</tr>
+				
+				<tr>
+				
+				<td class='station' colspan=1 align='right' valign='middle' width='25%'
+					     	height='40px' onclick="getStationTime('0','29')">
+						张曙音乐广场
+					</td>
+					<td width='20px'></td>
+						
+					<!-- 分隔空白 -->
+					<td colspan=1></td>
+					<td class='station' colspan=1 align='left' width='25%' valign='middle'
+						  height='40px' onclick="getStationTime('1','29')">
+						张曙音乐广场
+					</td>
+					<td width='20px'></td>
+					
+					
+					<td colspan=1></td>
+				</tr>
+				
+				<tr>
+				
+				<td class='station' colspan=1 align='right' valign='middle' width='25%'
+					     	height='40px' onclick="getStationTime('0','30')">
+						歙县人民政府
+					</td>
+					<td width='20px'></td>
+						
+					<!-- 分隔空白 -->
+					<td colspan=1></td>
+					<td class='station' colspan=1 align='left' width='25%' valign='middle'
+						  height='40px' onclick="getStationTime('1','30')">
+						歙县人民政府
+					</td>
+					<td width='20px'></td>
+					
+					
+					<td colspan=1></td>
+				</tr>
+				
+				<tr>
+				
+				<td class='station' colspan=1 align='right' valign='middle' width='25%'
+					     	height='40px' onclick="getStationTime('0','31')">
+						丰乐西园
+					</td>
+					<td width='20px'></td>
+						
+					<!-- 分隔空白 -->
+					<td colspan=1></td>
+					<td class='station' colspan=1 align='left' width='25%' valign='middle'
+						  height='40px' onclick="getStationTime('1','31')">
+						丰乐西园
+					</td>
+					<td width='20px'></td>
+					
+					
+					<td colspan=1></td>
+				</tr>
+				
+				<tr>
+				
+				<td class='station' colspan=1 align='right' valign='middle' width='25%'
+					     	height='40px' onclick="getStationTime('0','32')">
+						歙县林业局
+					</td>
+					<td width='20px'></td>
+						
+					<!-- 分隔空白 -->
+					<td colspan=1></td>
+					<td class='station' colspan=1 align='left' width='25%' valign='middle'
+						  height='40px' onclick="getStationTime('1','32')">
+						歙县林业局
+					</td>
+					<td width='20px'></td>
+					
+					
+					<td colspan=1></td>
+				</tr>
+				
+				<tr>
+				
+				<td class='station' colspan=1 align='right' valign='middle' width='25%'
+					     	height='40px' onclick="getStationTime('0','33')">
+						歙县饭店
+					</td>
+					<td width='20px'></td>
+						
+					<!-- 分隔空白 -->
+					<td colspan=1></td>
+					<td class='station' colspan=1 align='left' width='25%' valign='middle'
+						  height='40px' onclick="getStationTime('1','33')">
+						歙县饭店
+					</td>
+					<td width='20px'></td>
+					
+					
+					<td colspan=1></td>
+				</tr>
+				
+				<tr>
+				
+				<td class='station' colspan=1 align='right' valign='middle' width='25%'
+					     	height='40px' onclick="getStationTime('0','34')">
+						歙县公安局
+					</td>
+					<td width='20px'></td>
+						
+					<!-- 分隔空白 -->
+					<td colspan=1></td>
+					<td class='station' colspan=1 align='left' width='25%' valign='middle'
+						  height='40px' onclick="getStationTime('1','34')">
+						歙县公安局
+					</td>
+					<td width='20px'></td>
+					
+					
+					<td colspan=1></td>
+				</tr>
+				
+				<tr>
+				
+				<td class='station' colspan=1 align='right' valign='middle' width='25%'
+					     	height='40px' onclick="getStationTime('0','35')">
+						歙州广场
+					</td>
+					<td width='20px'></td>
+						
+					<!-- 分隔空白 -->
+					<td colspan=1></td>
+					<td class='station' colspan=1 align='left' width='25%' valign='middle'
+						  height='40px' onclick="getStationTime('1','35')">
+						歙州广场
+					</td>
+					<td width='20px'></td>
+					
+					
+					<td colspan=1></td>
+				</tr>
+				
+				<tr>
+				
+				<td class='station' colspan=1 align='right' valign='middle' width='25%'
+					     	height='40px' onclick="getStationTime('0','36')">
+						歙县人民医院
+					</td>
+					<td width='20px'></td>
+						
+					<!-- 分隔空白 -->
+					<td colspan=1></td>
+					<td class='station' colspan=1 align='left' width='25%' valign='middle'
+						  height='40px' onclick="getStationTime('1','36')">
+						歙县人民医院
+					</td>
+					<td width='20px'></td>
+					
+					
+					<td colspan=1></td>
+				</tr>
+				
+				<tr>
+				
+				<td class='station' colspan=1 align='right' valign='middle' width='25%'
+					     	height='40px' onclick="getStationTime('0','37')">
+						农商银行
+					</td>
+					<td width='20px'></td>
+						
+					<!-- 分隔空白 -->
+					<td colspan=1></td>
+					<td class='station' colspan=1 align='left' width='25%' valign='middle'
+						  height='40px' onclick="getStationTime('1','37')">
+						农商银行
+					</td>
+					<td width='20px'></td>
+					
+					
+					<td colspan=1></td>
+				</tr>
+				
+				<tr>
+				
+				<td class='station' colspan=1 align='right' valign='middle' width='25%'
+					     	height='40px' onclick="getStationTime('0','38')">
+						城东加油站
+					</td>
+					<td width='20px'></td>
+						
+					<!-- 分隔空白 -->
+					<td colspan=1></td>
+					<td class='station' colspan=1 align='left' width='25%' valign='middle'
+						  height='40px' onclick="getStationTime('1','38')">
+						城东加油站
+					</td>
+					<td width='20px'></td>
+					
+					
+					<td colspan=1></td>
+				</tr>
+				
+				<tr>
+				
+				<td class='station' colspan=1 align='right' valign='middle' width='25%'
+					     	height='40px' onclick="getStationTime('0','39')">
+						诚瑞江苑
+					</td>
+					<td width='20px'></td>
+						
+					<!-- 分隔空白 -->
+					<td colspan=1></td>
+					<td class='station' colspan=1 align='left' width='25%' valign='middle'
+						  height='40px' onclick="getStationTime('1','39')">
+						诚瑞江苑
+					</td>
+					<td width='20px'></td>
+					
+					
+					<td colspan=1></td>
+				</tr>
+				
+				<tr>
+				
+				<td class='station' colspan=1 align='right' valign='middle' width='25%'
+					     	height='40px' onclick="getStationTime('0','40')">
+						桂林中学
+					</td>
+					<td width='20px'></td>
+						
+					<!-- 分隔空白 -->
+					<td colspan=1></td>
+					<td class='station' colspan=1 align='left' width='25%' valign='middle'
+						  height='40px' onclick="getStationTime('1','40')">
+						桂林中学
+					</td>
+					<td width='20px'></td>
+					
+					
+					<td colspan=1></td>
+				</tr>
+				
+				<tr>
+				
+				<td class='station' colspan=1 align='right' valign='middle' width='25%'
+					     	height='40px' onclick="getStationTime('0','41')">
+						金三角
+					</td>
+					<td width='20px'></td>
+						
+					<!-- 分隔空白 -->
+					<td colspan=1></td>
+					<td class='station' colspan=1 align='left' width='25%' valign='middle'
+						  height='40px' onclick="getStationTime('1','41')">
+						金三角
+					</td>
+					<td width='20px'></td>
+					
+					
+					<td colspan=1></td>
+				</tr>
+				
+				<tr>
+				
+				<td class='station' colspan=1 align='right' valign='middle' width='25%'
+					     	height='40px' onclick="getStationTime('0','42')">
+						新塘
+					</td>
+					<td width='20px'></td>
+						
+					<!-- 分隔空白 -->
+					<td colspan=1></td>
+					<td class='station' colspan=1 align='left' width='25%' valign='middle'
+						  height='40px' onclick="getStationTime('1','42')">
+						新塘
+					</td>
+					<td width='20px'></td>
+					
+					
+					<td colspan=1></td>
+				</tr>
+				
+				<tr>
+				
+				<td class='station' colspan=1 align='right' valign='middle' width='25%'
+					     	height='40px' onclick="getStationTime('0','43')">
+						忠塘
+					</td>
+					<td width='20px'></td>
+						
+					<!-- 分隔空白 -->
+					<td colspan=1></td>
+					<td class='station' colspan=1 align='left' width='25%' valign='middle'
+						  height='40px' onclick="getStationTime('1','43')">
+						忠塘
+					</td>
+					<td width='20px'></td>
+					
+					
+					<td colspan=1></td>
+				</tr>
+				
+				<tr>
+				
+				<td class='station' colspan=1 align='right' valign='middle' width='25%'
+					     	height='40px' onclick="getStationTime('0','44')">
+						现代学校
+					</td>
+					<td width='20px'></td>
+						
+					<!-- 分隔空白 -->
+					<td colspan=1></td>
+					<td class='station' colspan=1 align='left' width='25%' valign='middle'
+						  height='40px' onclick="getStationTime('1','44')">
+						现代学校
+					</td>
+					<td width='20px'></td>
+					
+					
+					<td colspan=1></td>
+				</tr>
+				
+				<tr>
+				
+				<td class='station' colspan=1 align='right' valign='middle' width='25%'
+					     	height='40px' onclick="getStationTime('0','45')">
+						芳村
+					</td>
+					<td width='20px'></td>
+						
+					<!-- 分隔空白 -->
+					<td colspan=1></td>
+					<td class='station' colspan=1 align='left' width='25%' valign='middle'
+						  height='40px' onclick="getStationTime('1','45')">
+						芳村
+					</td>
+					<td width='20px'></td>
+					
+					
+					<td colspan=1></td>
+				</tr>
+				
+				<tr>
+				
+				<td class='station' colspan=1 align='right' valign='middle' width='25%'
+					     	height='40px' onclick="getStationTime('0','46')">
+						桂林林场
+					</td>
+					<td width='20px'></td>
+						
+					<!-- 分隔空白 -->
+					<td colspan=1></td>
+					<td class='station' colspan=1 align='left' width='25%' valign='middle'
+						  height='40px' onclick="getStationTime('1','46')">
+						桂林林场
+					</td>
+					<td width='20px'></td>
+					
+					
+					<td colspan=1></td>
+				</tr>
+				
+				<tr>
+				
+				<td class='station' colspan=1 align='right' valign='middle' width='25%'
+					     	height='40px' onclick="getStationTime('0','47')">
+						红旗
+					</td>
+					<td width='20px'></td>
+						
+					<!-- 分隔空白 -->
+					<td colspan=1></td>
+					<td class='station' colspan=1 align='left' width='25%' valign='middle'
+						  height='40px' onclick="getStationTime('1','47')">
+						红旗
+					</td>
+					<td width='20px'></td>
+					
+					
+					<td colspan=1></td>
+				</tr>
+				
+				<tr>
+				
+				<td class='station' colspan=1 align='right' valign='middle' width='25%'
+					     	height='40px' onclick="getStationTime('0','48')">
+						歙县牌头交管站
+					</td>
+					<td width='20px'></td>
+						
+					<!-- 分隔空白 -->
+					<td colspan=1></td>
+					<td class='station' colspan=1 align='left' width='25%' valign='middle'
+						  height='40px' onclick="getStationTime('1','48')">
+						歙县牌头交管站
+					</td>
+					<td width='20px'></td>
+					
+					
+					<td colspan=1></td>
+				</tr>
+				
+			</tbody>
+		</table>
+		<input type='hidden' id='line_id'
+			value=6001>
+		<input type='hidden' id='up_num' value=48>
+		<input type='hidden' id='down_num' value=48>
+		<script type='text/javascript'> 
+			 setInterval(function(){getAllBusPosition();},5000); 
+			 setInterval(function(){getLineTime();},60000); 
+		</script>
+	</body>
+</html>

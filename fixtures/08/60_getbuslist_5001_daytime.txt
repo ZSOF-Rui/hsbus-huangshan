@@ -1,0 +1,1 @@
+[{"Speed":"28.33","flag":0,"cos":"151.00","passStation":42,"showCPH":"0","lon":"118.183035","lx":2,"lineCode":5001,"sxx":1,"busCode":17,"isTravel":2,"cph":"","lat":"29.788287"}]

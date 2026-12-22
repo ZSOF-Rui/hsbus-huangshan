@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta http-equiv="Cache-Control" content="no-transform" />
+    <meta http-equiv="Cache-Control" content="no-siteapp" />
+    <meta content="yes" name="apple-mobile-web-app-capable">
+    <meta name="viewport" content="width=device-width,height=device-height,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+    <meta charset="UTF-8">
+    <title></title>
+    <script type="text/javascript" src="/js/jquery-2.0.3.min.js"></script>
+    <script type="text/javascript" src="/js/jquery.cookie.js"></script>
+    <link href="/css/touchscreen/default.css" media="all" rel="stylesheet" type="text/css" />
+    <link href="/css/font-awesome.min.css" media="all" rel="stylesheet" type="text/css" />
+    <link href="/css/touchscreen/reset.css" media="all" rel="stylesheet" type="text/css" />
+    <link href="/css/touchscreen/styles.css" media="all" rel="stylesheet" type="text/css" />
+    <link href="/css/bootstrap.min.css" media="all" rel="stylesheet" type="text/css" />
+    <link href="/js/jqueryui/jquery-ui.css" media="all" rel="stylesheet" type="text/css" />
+    <script type="text/javascript" src="/js/jqueryui/jquery-ui.js"></script>
+    <link rel="stylesheet" href="/js/loading/css/loading.css" />
+    <script type="text/javascript" src="/js/loading/js/loading.js"></script>
+    <script src="/js/urlhelper.js"></script>
+    
+<link href="/css/touchscreen/menustyle.css" media="all" rel="stylesheet" type="text/css" />
+<link href="/css/beyond.min.css" media="all" rel="stylesheet" type="text/css" />
+
+</head>
+<body>
+    
+<div class="wrapperall">
+    <div class="wrapper">
+        <div class="homebutton" style="">
+        </div>
+            <div class="button button" code="000001A" url="BusLineLineSearch">
+                <div class="menuDiv">  <span style="font-size:19px;">&#x7EBF;&#x8DEF;&#x67E5;&#x8BE2;</span></div>
+                <div class="buttonSelect buttonSelect1"></div>
+            </div>
+            <div class="button button" code="000001B" url="BusLineStationSearch">
+                <div class="menuDiv">  <span style="font-size:19px;">&#x7AD9;&#x70B9;&#x67E5;&#x8BE2;</span></div>
+                <div class="buttonSelect buttonSelect2"></div>
+            </div>
+            <div class="button button" code="000001C" url="BusLineTransferSearch">
+                <div class="menuDiv">  <span style="font-size:19px;">&#x6362;&#x4E58;&#x67E5;&#x8BE2;</span></div>
+                <div class="buttonSelect buttonSelect3"></div>
+            </div>
+    </div>
+    <div class="well">
+        <iframe id="contentIframe" style="border-radius: 10px;" src="" width="100%" height="100%" frameborder="no" border="0" marginwidth="0" marginheight="0" scrolling="no" allowtransparency="yes"></iframe>
+    </div>
+</div>
+
+
+    
+<script>
+    $(function () {
+        var systemType = getQueryVariable("systemType");
+        var domainId = getQueryVariable("domainId");
+        $(".button").click(function () {
+            var code = $(this).attr("code");
+            var url = $(this).attr("Url");
+            if (url && code) {
+                $("#contentIframe").attr("src", url + "?code=" + code + "&domainId=" + domainId);
+            }
+            $(".buttonSelect").hide();
+            $(this).find(".buttonSelect").show();
+        });
+        $(".button").first().click();
+        $(".homebutton").click(function () {
+            window.location.href = "#" ;
+            //window.location.href = "menuIndex?systemType=" + systemType + "&domainId=" + domainId;
+        })
+    })
+</script>
+
+</body>
+</html>

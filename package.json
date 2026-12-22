@@ -1,0 +1,25 @@
+{
+  "name": "hsbus",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "黄山市公交实时查询聚合站（9 家公交公司 · 7 家可用源 · Node/Workers 双运行时）",
+  "packageManager": "pnpm@11.28.5",
+  "engines": {
+    "node": ">=22.6"
+  },
+  "scripts": {
+    "test": "node --test \"packages/core/test/**/*.test.ts\" \"apps/worker/test/**/*.test.ts\" \"apps/web/test/**/*.test.ts\"",
+    "typecheck": "tsc -p packages/core/tsconfig.json --pretty false && tsc -p apps/worker/tsconfig.json --pretty false && tsc -p apps/web/tsconfig.json --pretty false",
+    "dev:api": "node apps/worker/scripts/dev-server.ts",
+    "dev:web": "pnpm --filter @hsbus/web dev",
+    "start": "node apps/worker/scripts/server.ts",
+    "build:web": "pnpm --filter @hsbus/web build",
+    "probe": "node scripts/probe-live.ts",
+    "verify": "pnpm typecheck && pnpm test && pnpm build:web"
+  },
+  "devDependencies": {
+    "@hsbus/core": "workspace:*",
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "hsbus-desktop",
+  "productName": "HSBus",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "黄山公交聚合查询桌面版（Electron，独立于网页部署）",
+  "main": "main.cjs",
+  "scripts": {
+    "build": "node build.mjs",
+    "pack:single": "node pack-single.mjs"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "esbuild": "^0.24.2"
+  }
+}
